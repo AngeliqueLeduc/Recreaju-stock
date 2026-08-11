@@ -3,68 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#5B352B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="RECREAJU">
+<meta name="apple-mobile-web-app-title" content="Recreaju">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>RECREAJU — Mes Boutiques</title>
+<title>Recreaju V8.7 — Gestion boutiques</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root {
-  /* ── Palette RECREAJU : violet, cyan, noir ── */
-  --rose-bonbon: #22d9f2;       /* cyan lumineux */
-  --rose-fuchsia: #8b38ff;      /* violet créatif */
-  --rose-framboise: #111111;    /* noir logo / header */
-  --rose-pale: #f3efff;         /* fond violet très pâle */
-  --rose-pale2: #e8f8ff;        /* fond bleu très pâle */
-  --rose-border: rgba(17,17,17,0.12);
+  /* Recreaju — identité artisanale chaleureuse */
+  --rose-bonbon: #D8B89A;
+  --rose-fuchsia: #A65F46;
+  --rose-framboise: #5B352B;
+  --rose-pale: #F7F0E7;
+  --rose-pale2: #EDE0D2;
+  --rose-border: rgba(91,53,43,0.16);
 
-  /* Alias fonctionnels (gardés pour ne pas casser le JS existant) */
-  --amber: var(--rose-framboise);
-  --amber-light: var(--rose-bonbon);
-  --amber-pale: #fff0f4;
-  --amber-dark: var(--rose-framboise);
-  --amber-pale-border: rgba(194,24,91,0.25);
+  /* Alias fonctionnels conservés pour compatibilité */
+  --amber: #5B352B;
+  --amber-light: #D8B89A;
+  --amber-pale: #F7F0E7;
+  --amber-dark: #43271F;
+  --amber-pale-border: rgba(91,53,43,0.25);
 
-  --bg: var(--rose-pale);
-  --bg2: var(--rose-pale2);
-  --card: #ffffff;
-  --text: #111111;          /* bordeaux très foncé, lisible */
-  --text2: #3f3274;         /* rose framboise moyen */
-  --text3: #6f6f7a;         /* rose doux */
-  --border: var(--rose-border);
+  --bg: #F7F0E7;
+  --bg2: #EDE0D2;
+  --card: #FFFDF9;
+  --text: #35231D;
+  --text2: #6E4B3E;
+  --text3: #9B7A69;
+  --border: rgba(91,53,43,0.16);
 
-  --green: #2d6a3f;
-  --green-bg: #eaf5ee;
-  --orange: #b85c00;
-  --orange-bg: #fff1e0;
-  --red: #b02020;
-  --red-bg: #fdeaea;
+  --green: #52705A;
+  --green-bg: #EAF1EB;
+  --orange: #A65F46;
+  --orange-bg: #F7E8DF;
+  --red: #9D3D35;
+  --red-bg: #F8E8E5;
 
   --radius: 14px;
   --radius-sm: 9px;
-  --shadow: 0 2px 12px rgba(194,24,91,0.10);
+  --shadow: 0 2px 14px rgba(67,39,31,0.10);
 }
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;}
 
 /* HEADER */
-.header{background:linear-gradient(90deg,#7a35ff,#22d9f2);padding:14px 16px 10px;position:sticky;top:0;z-index:50;}
-.header h1{font-family:'DM Serif Display',serif;color:#ffffff;font-size:19px;font-weight:400;}
+.header{background:var(--rose-framboise);padding:14px 16px 10px;position:sticky;top:0;z-index:50;}
+.header h1{font-family:'DM Serif Display',serif;color:var(--rose-bonbon);font-size:19px;font-weight:400;}
 .header-top{display:flex;align-items:center;justify-content:space-between;}
 .header-actions{display:flex;gap:6px;flex-wrap:wrap;}
 .hbtn{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.9);border-radius:var(--radius-sm);padding:6px 10px;font-size:11px;font-family:'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;}
 .hbtn:active{background:rgba(255,255,255,0.3);}
 
 /* BOUTIQUE SELECTOR */
-.boutique-bar{display:flex;gap:6px;padding:10px 12px 0;background:linear-gradient(90deg,#7a35ff,#22d9f2);}
+.boutique-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  padding:10px 12px 8px;
+  background:var(--rose-framboise);
+  overflow:visible;
+}
+.boutique-bar .b-btn{flex:0 0 auto;}
 .b-btn{flex:1;text-align:center;padding:8px 4px;border-radius:var(--radius-sm);font-size:12px;color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.18);cursor:pointer;font-family:'DM Sans',sans-serif;}
-.b-btn.active{background:#ffffff;color:#111111;border-color:var(--rose-bonbon);font-weight:600;}
+.b-btn.active{background:var(--rose-bonbon);color:var(--rose-framboise);border-color:var(--rose-bonbon);font-weight:600;}
 
 /* STATS */
 .stats-row{display:grid;gap:8px;padding:12px 12px 0;}
@@ -76,7 +85,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 /* TABS */
 .tabs{display:flex;padding:10px 12px 0;gap:5px;}
 .tab{flex:1;text-align:center;padding:8px 2px;border-radius:var(--radius-sm);font-size:11px;color:var(--text2);background:transparent;border:1px solid var(--border);cursor:pointer;}
-.tab.active{background:#111111;color:#22d9f2;border-color:var(--rose-framboise);font-weight:500;}
+.tab.active{background:var(--rose-framboise);color:var(--rose-bonbon);border-color:var(--rose-framboise);font-weight:500;}
 
 /* SEARCH */
 .search-bar{padding:10px 12px 6px;}
@@ -185,11 +194,83 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .modal-footer{display:flex;gap:10px;margin-top:20px;}
 .btn-cancel{flex:1;padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;color:var(--text2);font-size:15px;font-family:'DM Sans',sans-serif;cursor:pointer;}
 .btn-save{flex:2;padding:14px;border-radius:var(--radius-sm);border:none;background:var(--rose-fuchsia);color:#fff;font-size:15px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;}
-.btn-delete{flex:1;padding:14px;border-radius:var(--radius-sm);border:1px solid var(--red);background:var(--red-bg);color:var(--red);font-size:15px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;}
-.btn-delete:active{background:var(--red);color:#fff;}
 
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:#111111;color:#fff;font-size:13px;padding:10px 18px;border-radius:30px;opacity:0;transition:all 0.25s;z-index:200;white-space:nowrap;pointer-events:none;}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--rose-framboise);color:#fff;font-size:13px;padding:10px 18px;border-radius:30px;opacity:0;transition:all 0.25s;z-index:200;white-space:nowrap;pointer-events:none;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.delete-link{font-size:12px;color:var(--red);cursor:pointer;padding:4px 0;margin-left:12px;font-weight:500;}
+.product-actions{display:flex;align-items:center;gap:12px;}
+.btn-delete-product-visible{width:100%;margin-top:16px;padding:14px;border-radius:var(--radius-sm);border:1.5px solid var(--red);background:var(--red-bg);color:var(--red);font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;}
+
+/* V7 — ENTREPRISE */
+.enterprise-hero{background:linear-gradient(135deg,var(--rose-framboise),#8f1448);color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.enterprise-hero-title{font-family:'DM Serif Display',serif;font-size:21px;color:var(--rose-bonbon)}
+.enterprise-hero-sub{font-size:12px;opacity:.82;margin-top:3px}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.kpi{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px}
+.kpi-v{font-size:19px;font-weight:700}.kpi-l{font-size:10px;opacity:.78;margin-top:2px}
+.rank-row{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--border)}
+.rank-num{width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--rose-pale2);color:var(--rose-framboise);font-weight:700;font-size:12px}
+.progress-bg{height:8px;background:var(--bg2);border-radius:10px;overflow:hidden;margin-top:7px}.progress-bar{height:100%;background:linear-gradient(90deg,var(--rose-bonbon),var(--rose-fuchsia));border-radius:10px}
+.enterprise-btn{width:100%;padding:12px;border:none;border-radius:var(--radius-sm);background:var(--rose-fuchsia);color:#fff;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer}
+.proj-note{font-size:11px;color:var(--text3);font-style:italic;line-height:1.4;margin-top:8px}
+
+.modal select{width:100%;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 14px;font-size:15px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;}
+.manager-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px;margin-bottom:9px;}
+.manager-head{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.manager-name{font-size:15px;font-weight:600;}
+.manager-meta{font-size:11px;color:var(--text3);margin-top:4px;line-height:1.45;}
+.manager-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.manager-btn{flex:1;min-width:84px;padding:9px 8px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;}
+.manager-btn.danger{color:var(--red);background:var(--red-bg);border-color:rgba(176,32,32,.2);}
+.add-boutique-wide{width:100%;padding:13px;border-radius:var(--radius-sm);border:1.5px dashed var(--rose-framboise);background:var(--rose-pale);color:var(--rose-framboise);font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:12px;}
+
+/* SUIVI URSSAF */
+.urssaf-content{padding:2px 0 8px;}
+.urssaf-month{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px;margin-bottom:12px;}
+.urssaf-month-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--text);margin-bottom:8px;}
+.urssaf-row{display:grid;grid-template-columns:minmax(0,1fr) 82px 62px 62px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--border);font-size:12px;}
+.urssaf-row.global{font-weight:600;background:var(--rose-pale2);margin:6px -6px -3px;padding:9px 6px;border-radius:8px;}
+.urssaf-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.urssaf-amount{text-align:right;font-weight:600;color:var(--orange);}
+.urssaf-check{text-align:center;}
+.urssaf-check input{width:19px;height:19px;accent-color:var(--rose-fuchsia);}
+.urssaf-head{display:grid;grid-template-columns:minmax(0,1fr) 82px 62px 62px;gap:6px;font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.25px;padding:0 0 5px;}
+.urssaf-note{font-size:11px;color:var(--text3);line-height:1.45;margin-bottom:12px;}
+.urssaf-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0 10px;}
+.urssaf-meta label{margin:0;text-transform:none;letter-spacing:0;font-size:10px;color:var(--text3);}
+.urssaf-meta input{padding:8px 9px;font-size:12px;margin-top:4px;}
+.urssaf-status{display:inline-block;font-size:11px;font-weight:600;padding:4px 9px;border-radius:20px;margin-bottom:8px;}
+.urssaf-status.todo{background:var(--red-bg);color:var(--red);}
+.urssaf-status.declared{background:var(--orange-bg);color:var(--orange);}
+.urssaf-status.paid{background:var(--green-bg);color:var(--green);}
+.urssaf-global-ca{font-size:10px;color:var(--text2);margin-top:2px;font-weight:500;}
+.urssaf-annual{background:var(--rose-pale2);border:1.5px solid var(--rose-border);border-radius:var(--radius);padding:14px;margin:0 0 14px;}
+.urssaf-annual-title{font-family:'DM Serif Display',serif;font-size:18px;margin-bottom:8px;}
+.urssaf-annual-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--border);font-size:13px;}
+.urssaf-annual-row strong{color:var(--rose-framboise);}
+
+
+.proj-charts{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:16px}
+.proj-chart-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.proj-chart-title{font-family:'DM Serif Display',serif;font-size:17px;margin-bottom:3px}
+.proj-chart-sub{font-size:11px;color:var(--text3);margin-bottom:12px}
+.proj-bar-row{display:grid;grid-template-columns:105px 1fr 72px;gap:7px;align-items:center;margin:9px 0}
+.proj-bar-label{font-size:11px}.proj-bar-track{height:17px;background:rgba(0,0,0,.06);border-radius:20px;overflow:hidden}
+.proj-bar-fill{height:100%;background:var(--rose-framboise);border-radius:20px}.proj-bar-fill.old{opacity:.42}
+.proj-bar-value{text-align:right;font-size:11px;font-weight:600}.proj-delta{font-size:11px;color:var(--text2);border-top:1px solid var(--border);padding-top:9px;margin-top:10px}
+@media(min-width:800px){.proj-charts{grid-template-columns:1fr 1fr}}
+
+/* Recreaju V8.7 — signature visuelle sans logo externe */
+header h1, .header h1 { letter-spacing:.2px; }
+.recreaju-brand-note{
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  opacity:.78;
+  margin-top:2px;
+}
+
 </style>
 </head>
 <body>
@@ -197,10 +278,13 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 <div class="header">
   <div class="header-top">
     <div>
-      <h1>RECREAJU</h1>
+      <h1>Recreaju <span style="font-family:DM Sans,sans-serif;font-size:10px;opacity:.75">V8.6</span></h1><div class="recreaju-brand-note">Créations artisanales</div>
     </div>
     <div class="header-actions">
+      <button class="hbtn" onclick="openProjection()">📈 Projection</button>
+      <button class="hbtn" onclick="openUrssafTracking()">🧾 URSSAF</button>
       <button class="hbtn" id="btn-params" onclick="openParamsBoutique()">⚙️ Params</button>
+      <button class="hbtn" onclick="openBoutiqueManager()">🏪 Boutiques</button>
       <button class="hbtn" onclick="exportXLSX()">↓ Excel</button>
       <button class="hbtn" onclick="exportDonnees()">💾</button>
       <button class="hbtn" onclick="document.getElementById('importDonneesInput').click()">♻️</button>
@@ -246,7 +330,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     </div>
     <div class="product-list" id="productList"></div>
     <div class="empty" id="emptyMsg" style="display:none">
-      <div class="empty-icon">🕯️</div>Aucun produit trouvé
+      <div class="empty-icon">🛍️</div>Aucun produit trouvé
     </div>
   </div>
 
@@ -282,6 +366,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     <label>Nom</label><input type="text" id="f-nom" autocomplete="off">
     <label>Prix (€)</label><input type="number" id="f-prix" step="0.01" min="0" inputmode="decimal">
     <label>Quantité en stock</label><input type="number" id="f-qty" min="0" inputmode="numeric">
+    <button id="btn-delete-product" class="btn-delete-product-visible" onclick="deleteProduct()" style="display:none">🗑️ Supprimer ce produit</button>
     <div class="modal-footer">
       <button class="btn-cancel" onclick="closeModal()">Annuler</button>
       <button class="btn-save" onclick="saveProduct()">Enregistrer</button>
@@ -303,6 +388,25 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   </div>
 </div>
 
+<!-- Modal correction d’une vente depuis l’onglet Stats -->
+<div class="modal-bg" id="editStatSaleModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2>Modifier les articles vendus</h2>
+    <div id="ess-product-label" style="font-size:13px;color:var(--text3);margin-bottom:8px"></div>
+    <input type="hidden" id="ess-original-month">
+    <input type="hidden" id="ess-identity">
+    <label>Mois de la vente</label><input type="month" id="ess-month-display">
+    <label>Quantité vendue</label><input type="number" id="ess-qty" min="0" step="1" inputmode="numeric">
+    <label>Prix unitaire réellement vendu (€)</label><input type="number" id="ess-price" min="0" step="0.01" inputmode="decimal">
+    <div style="font-size:11px;color:var(--text3);margin-top:6px;font-style:italic">La correction met à jour le CA du mois, le cumul annuel et le CA total. Une quantité à 0 supprime cette vente du mois.</div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="document.getElementById('editStatSaleModal').classList.remove('open')">Annuler</button>
+      <button class="btn-save" onclick="saveStatSaleEdit()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
 <!-- Modal paramètres boutique -->
 <div class="modal-bg" id="paramsBoutiqueModal">
   <div class="modal">
@@ -316,15 +420,70 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     <input type="number" id="p-commission" step="0.1" min="0" max="100" inputmode="decimal">
     <label>Loyer standard (€/mois)</label>
     <input type="number" id="p-loyer" step="0.01" min="0" inputmode="decimal">
+    <label>Type de point de vente</label>
+    <select id="p-type" onchange="toggleParamTypeFields()">
+      <option value="boutique">🏪 Boutique</option>
+      <option value="fleuriste">🌸 Fleuriste</option>
+      <option value="marche">🛍️ Marché</option>
+      <option value="site">🌐 Site Internet</option>
+      <option value="evenement">🎪 Événement / Salon</option>
+    </select>
     <label>Date d'ouverture (si boutique récente)</label>
     <input type="date" id="p-ouverture">
+    <div id="p-temporary-fields">
+      <label>Date de fin (marché ou événement temporaire)</label>
+      <input type="date" id="p-date-fin">
+      <label>Jour habituel du marché</label>
+      <select id="p-jour-marche">
+        <option value="">Non défini</option><option value="1">Lundi</option><option value="2">Mardi</option><option value="3">Mercredi</option><option value="4">Jeudi</option><option value="5">Vendredi</option><option value="6">Samedi</option><option value="0">Dimanche</option>
+      </select>
+    </div>
     <label>Loyer du 1er mois (€) — si mois incomplet</label>
     <input type="number" id="p-loyer-premier" step="0.01" min="0" inputmode="decimal" placeholder="Laisser vide si mois complet">
     <div style="font-size:11px;color:var(--text3);margin-top:6px;font-style:italic">
-      Le loyer du 1er mois s'applique uniquement au mois d'ouverture. Le loyer standard s'applique dès le mois suivant.
+      Avant la date d'ouverture, aucun loyer n'est comptabilisé. Le loyer du 1er mois s'applique uniquement au mois d'ouverture, puis le loyer standard s'applique dès le mois suivant.
     </div>
+
+    <div style="margin-top:18px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm)">
+      <div style="font-family:'DM Serif Display',serif;font-size:17px;color:var(--text);margin-bottom:6px">👁️ Visibilité et prévisionnel</div>
+      <label style="display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font-size:13px;margin-top:8px">
+        <input type="checkbox" id="p-active" style="width:18px;height:18px;padding:0"> Boutique active et visible
+      </label>
+      <label style="display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font-size:13px;margin-top:12px">
+        <input type="checkbox" id="p-include-forecast" style="width:18px;height:18px;padding:0"> Inclure dans la projection globale
+      </label>
+      <label>Mode de projection</label>
+      <select id="p-forecast-mode">
+        <option value="normal">Projection normale</option>
+        <option value="prudent">Projection prudente</option>
+        <option value="actuel">CA déjà réalisé uniquement</option>
+        <option value="exclude">Exclure du prévisionnel</option>
+      </select>
+      <label>Coefficient de prudence (%)</label>
+      <input type="number" id="p-forecast-factor" min="0" max="200" step="5" inputmode="decimal" placeholder="100">
+      <div style="font-size:11px;color:var(--text3);margin-top:6px">Exemple : 50 % pour une boutique très aléatoire. Le mode « CA déjà réalisé » n'extrapole aucune vente future.</div>
+    </div>
+
+    <div style="margin-top:18px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm)">
+      <div style="font-family:'DM Serif Display',serif;font-size:17px;color:var(--text);margin-bottom:6px">📅 Conditions spécifiques par mois</div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:10px">
+        Utilise cette zone lorsqu'une boutique change de loyer ou de commission selon le mois.
+        Les valeurs mensuelles remplacent uniquement les paramètres standards pour le mois choisi.
+      </div>
+      <label>Mois concerné</label>
+      <input type="month" id="p-cond-month" onchange="loadMonthlyConditionFields()">
+      <label>Commission de ce mois (%)</label>
+      <input type="number" id="p-cond-commission" step="0.1" min="0" max="100" inputmode="decimal" placeholder="Ex : 25">
+      <label>Loyer de ce mois (€)</label>
+      <input type="number" id="p-cond-loyer" step="0.01" min="0" inputmode="decimal" placeholder="Ex : 0">
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button type="button" class="btn-save" style="flex:1;padding:11px" onclick="saveMonthlyCondition()">Enregistrer ce mois</button>
+        <button type="button" class="btn-cancel" style="flex:1;padding:11px;color:var(--red);border-color:var(--red)" onclick="deleteMonthlyCondition()">Supprimer ce mois</button>
+      </div>
+      <div id="p-cond-list" style="margin-top:10px"></div>
+    </div>
+
     <div class="modal-footer">
-      <button class="btn-delete" onclick="deleteCurrentBoutique()">Supprimer</button>
       <button class="btn-cancel" onclick="document.getElementById('paramsBoutiqueModal').classList.remove('open')">Annuler</button>
       <button class="btn-save" onclick="saveParamsBoutique()">Enregistrer</button>
     </div>
@@ -356,18 +515,125 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 <div class="modal-bg" id="newBoutiqueModal">
   <div class="modal">
     <div class="modal-handle"></div>
-    <h2>Nouvelle boutique</h2>
-    <label>Nom de la boutique</label>
-    <input type="text" id="nb-nom" placeholder="Ex: Ma boutique" autocomplete="off">
-    <label>Emoji (optionnel)</label>
-    <input type="text" id="nb-emoji" placeholder="🏪" maxlength="2">
+    <h2 id="new-boutique-title">Nouvelle boutique</h2>
+    <input type="hidden" id="nb-duplicate-source">
+    <label>Nom du point de vente</label>
+    <input type="text" id="nb-nom" placeholder="Ex : Fleuriste Quimper" autocomplete="off">
+    <label>Type</label>
+    <select id="nb-type" onchange="applyBoutiqueTypeDefaults();toggleNewTypeFields()">
+      <option value="boutique">🏪 Boutique</option>
+      <option value="fleuriste">🌸 Fleuriste</option>
+      <option value="marche">🛍️ Marché</option>
+      <option value="site">🌐 Site Internet</option>
+      <option value="evenement">🎪 Événement / Salon</option>
+    </select>
+    <label>Emoji</label>
+    <input type="text" id="nb-emoji" placeholder="🏪" maxlength="3">
     <label>Commission (%)</label>
-    <input type="number" id="nb-commission" placeholder="20" min="0" max="100" inputmode="decimal">
+    <input type="number" id="nb-commission" placeholder="20" min="0" max="100" step="0.1" inputmode="decimal">
     <label>Loyer mensuel (€)</label>
-    <input type="number" id="nb-loyer" placeholder="81" min="0" inputmode="decimal">
+    <input type="number" id="nb-loyer" placeholder="0" min="0" step="0.01" inputmode="decimal">
+    <label>Date d'ouverture</label>
+    <input type="date" id="nb-ouverture">
+    <div id="nb-temporary-fields">
+      <label>Date de fin</label>
+      <input type="date" id="nb-date-fin">
+      <label>Jour habituel du marché</label>
+      <select id="nb-jour-marche">
+        <option value="">Non défini</option><option value="1">Lundi</option><option value="2">Mardi</option><option value="3">Mercredi</option><option value="4">Jeudi</option><option value="5">Vendredi</option><option value="6">Samedi</option><option value="0">Dimanche</option>
+      </select>
+    </div>
+    <label>Loyer du premier mois (€)</label>
+    <input type="number" id="nb-loyer-premier" min="0" step="0.01" inputmode="decimal" placeholder="Facultatif">
     <div class="modal-footer">
       <button class="btn-cancel" onclick="document.getElementById('newBoutiqueModal').classList.remove('open')">Annuler</button>
       <button class="btn-save" onclick="saveNewBoutique()">Créer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Gestion des boutiques -->
+<div class="modal-bg" id="boutiqueManagerModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2>🏪 Gestion des boutiques</h2>
+    <button class="add-boutique-wide" onclick="openNewBoutique()">＋ Ajouter une boutique</button>
+    <div id="boutiqueManagerList"></div>
+    <div class="modal-footer"><button class="btn-save" onclick="document.getElementById('boutiqueManagerModal').classList.remove('open')">Fermer</button></div>
+  </div>
+</div>
+
+<!-- Modal projection de fin de mois -->
+<div class="modal-bg" id="projectionModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2>📈 Projection de fin de mois</h2>
+
+    <label>Boutique</label>
+    <select id="proj-boutique" onchange="refreshProjectionCA();calculateProjection()" style="width:100%;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 14px;font-size:15px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none"></select>
+
+    <label>Date du chiffre d’affaires</label>
+    <input type="date" id="proj-date" oninput="refreshProjectionCA();calculateProjection()">
+
+    <label>Chiffre d’affaires atteint à cette date (€)</label>
+    <input type="number" id="proj-ca" step="0.01" min="0" inputmode="decimal" placeholder="Ex : 1492" oninput="calculateProjection()">
+
+    <label style="display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font-size:13px;margin-top:14px">
+      <input type="checkbox" id="proj-exclude-sundays" checked onchange="calculateProjection()" style="width:18px;height:18px;padding:0">
+      Ne pas compter les dimanches
+    </label>
+
+    <div id="projectionResult" style="margin-top:16px"></div>
+
+    <div class="modal-footer">
+      <button class="btn-save" onclick="document.getElementById('projectionModal').classList.remove('open')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal objectif entreprise V7 -->
+<div class="modal-bg" id="objectiveModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2>🎯 Objectif mensuel</h2>
+    <label>Reste net souhaité (€)</label>
+    <input type="number" id="objective-net" step="50" min="0" inputmode="decimal" placeholder="Ex : 2000">
+    <div class="proj-note">Cet objectif sert à calculer le chiffre d’affaires restant et la moyenne quotidienne nécessaire.</div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="document.getElementById('objectiveModal').classList.remove('open')">Annuler</button>
+      <button class="btn-save" onclick="saveEnterpriseObjective()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal suivi URSSAF -->
+<div class="modal-bg" id="urssafModal">
+  <div class="modal" style="max-width:620px">
+    <div class="modal-handle"></div>
+    <h2>🧾 Suivi URSSAF</h2>
+    <div class="urssaf-note">Montants calculés à 12,3 % du chiffre d’affaires de chaque boutique. Les dates sont modifiables : renseigne celles indiquées dans ton espace URSSAF. Les choix sont sauvegardés automatiquement sur cet appareil.</div>
+    <div id="urssafTrackingContent" class="urssaf-content"></div>
+    <div class="modal-footer">
+      <button class="btn-save" onclick="document.getElementById('urssafModal').classList.remove('open')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal contrôle du chiffre d'affaires -->
+<div class="modal-bg" id="caAuditModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2>🔎 Contrôle du chiffre d’affaires</h2>
+    <div style="font-size:12px;color:var(--text3);margin-top:-8px;margin-bottom:12px">
+      Cette fenêtre montre toutes les données réellement utilisées par l’onglet Entreprise.
+    </div>
+    <label>Mois à contrôler</label>
+    <input type="month" id="ca-audit-month" onchange="renderCAAudit()">
+    <div id="caAuditContent" style="margin-top:14px"></div>
+    <div class="modal-footer">
+      <button class="btn-save" onclick="document.getElementById('caAuditModal').classList.remove('open')">Fermer</button>
     </div>
   </div>
 </div>
@@ -379,18 +645,35 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 // CONFIGURATION DES BOUTIQUES — dynamique
 // ═══════════════════════════════════════════════════════════
 const BOUTIQUES_DEFAULT = [
-  { id: 'boutique1', nom: 'Boutique 1', emoji: '🏪', storageKey: 'recreaju_boutique_1_v1', loyer: 0, loyerPremierMois: null, ouverture: null, commission: 0.20 },
+  { id:'recreaju', nom:'Recreaju', emoji:'🎨', storageKey:'recreaju_stock_v1',
+    loyer:0, loyerPremierMois:null, ouverture:null, commission:0,
+    active:true, includeForecast:true, forecastMode:'normal', forecastFactor:100, type:'boutique' }
 ];
 let BOUTIQUES = [];
 function loadBoutiquesConfig(){
-  try { const s=localStorage.getItem('boutiques_config_recreaju_v1'); BOUTIQUES=s?JSON.parse(s):JSON.parse(JSON.stringify(BOUTIQUES_DEFAULT)); }
+  try { const s=localStorage.getItem('recreaju_boutiques_config_v1'); BOUTIQUES=s?JSON.parse(s):JSON.parse(JSON.stringify(BOUTIQUES_DEFAULT)); }
   catch(e){ BOUTIQUES=JSON.parse(JSON.stringify(BOUTIQUES_DEFAULT)); }
+  normalizeAllBoutiques();
 }
-function saveBoutiquesConfig(){ localStorage.setItem('boutiques_config_recreaju_v1',JSON.stringify(BOUTIQUES)); }
+function saveBoutiquesConfig(){ localStorage.setItem('recreaju_boutiques_config_v1',JSON.stringify(BOUTIQUES)); }
+function normalizeBoutiqueSettings(b){
+  if(!b) return b;
+  if(b.active===undefined) b.active=true;
+  if(b.includeForecast===undefined) b.includeForecast=true;
+  if(!b.forecastMode) b.forecastMode=isSiteBoutique(b)?'actuel':'normal';
+  if(b.forecastFactor===undefined || b.forecastFactor===null) b.forecastFactor=b.forecastMode==='prudent'?50:100;
+  return b;
+}
+function normalizeAllBoutiques(){ BOUTIQUES.forEach(normalizeBoutiqueSettings); }
+function boutiqueOpeningMonth(b){ if(!b||!b.ouverture) return null; const d=new Date(b.ouverture+'T12:00:00'); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+function boutiqueClosingMonth(b){ if(!b||!b.dateFin) return null; const d=new Date(b.dateFin+'T12:00:00'); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+function boutiqueExistsInMonth(b,mk){ const o=boutiqueOpeningMonth(b),f=boutiqueClosingMonth(b); if(o&&mk<o)return false; if(f&&mk>f)return false; return true; }
+function boutiqueIsVisibleNow(b){ normalizeBoutiqueSettings(b); return b.active!==false && boutiqueExistsInMonth(b,monthKey(new Date())); }
+function boutiqueIncludedInForecast(b,mk){ normalizeBoutiqueSettings(b); return boutiqueExistsInMonth(b,mk) && b.active!==false && b.includeForecast!==false && b.forecastMode!=='exclude'; }
 
 const URSSAF_RATE = 0.123;
 
-// Catalogue de base QG
+// Catalogue Recreaju — vide au départ
 const RAW_QG = [];
 
 // ═══════════════════════════════════════════════════════════
@@ -405,24 +688,20 @@ let editIdx = null, activeFilter = '';
 // ═══════════════════════════════════════════════════════════
 function monthKey(date){ const d=new Date(date); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
 function fmtMonth(key){ const [y,m]=key.split('-'); return ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'][parseInt(m)-1]+' '+y; }
-function sortProds(arr){ return arr.sort((a,b)=>a.nom.localeCompare(b.nom,'fr')); }
-function getLoyer(mk){ const b=BOUTIQUES[currentBoutique]; return mk.endsWith('-04')?b.loyerAvril:b.loyer; }
-function calcResult(ca,mk){
-  const loyer=getLoyer(mk);
-  const commission=parseFloat((ca*COMMISSION).toFixed(2));
-  const virementLBDA=parseFloat((ca-commission).toFixed(2));
-  const urssaf=parseFloat((ca*URSSAF_RATE).toFixed(2));
-  const caApres=parseFloat((ca-commission-loyer).toFixed(2));
-  const net=parseFloat((caApres-urssaf).toFixed(2));
-  return {ca,commission,virementLBDA,loyer,urssaf,caApres,net};
+// Clé fiable : les boutiques dont les articles n'ont pas de référence ne doivent pas regrouper leurs ventes.
+function productStatsKey(ref,nom,prix){
+  const r=String(ref||'').trim();
+  if(r) return 'REF:'+r;
+  return 'NOM:'+String(nom||'').trim().toLowerCase()+'|PRIX:'+Number(prix||0).toFixed(2);
 }
+function sortProds(arr){ return arr.sort((a,b)=>a.nom.localeCompare(b.nom,'fr')); }
+function getLoyer(mk){ const b=BOUTIQUES[currentBoutique]; return calcResultForBoutique(0,mk,b).loyer; }
 
 // ═══════════════════════════════════════════════════════════
 // PERSISTENCE PAR BOUTIQUE
 // ═══════════════════════════════════════════════════════════
 function getRaw(idx){
-  if(idx===0) return RAW_QG;
-  return []; // LBDA et Dans la Lune : catalogue vide → import Excel
+  return [];
 }
 
 function initProducts(idx){
@@ -433,7 +712,7 @@ function loadData(idx){
   // Toujours partir d'un état vierge
   products = []; history = []; salesHistory = []; manualCA = {};
   // Pour QG uniquement, charger le catalogue de base
-  if(BOUTIQUES[idx] && BOUTIQUES[idx].id === 'boutique1' && RAW_QG.length){
+  if(false){
     products = sortProds(RAW_QG.map(p=>({...p,qty:0,sold:0})));
   }
   try {
@@ -441,7 +720,7 @@ function loadData(idx){
     if(!raw) return;
     const data = JSON.parse(raw);
     if(data.stocks && data.stocks.length > 0){
-      if(BOUTIQUES[idx].id === 'boutique1' && RAW_QG.length){
+      if(false){
         // Fusionner avec catalogue de base
         data.stocks.forEach(s=>{
           const p=products.find(x=>x.ref===s.ref);
@@ -477,11 +756,10 @@ function saveData(){
 // RENDU DE LA BARRE BOUTIQUES
 // ═══════════════════════════════════════════════════════════
 function renderBoutiqueBar(){
-  const bar = document.getElementById('boutique-bar');
-  bar.innerHTML = BOUTIQUES.map((b,i)=>
-    `<button class="b-btn${i===currentBoutique?' active':''}" onclick="switchBoutique(${i})">${b.emoji} ${b.nom.split('—')[0].split(' ')[0]}</button>`
-  ).join('')
-  + `<button class="b-btn${currentBoutique>=BOUTIQUES.length?' active':''}" onclick="switchBoutique(${BOUTIQUES.length})">📊</button>`
+  const bar=document.getElementById('boutique-bar');
+  const visible=BOUTIQUES.map((b,i)=>({b,i})).filter(x=>boutiqueIsVisibleNow(x.b));
+  bar.innerHTML=visible.map(({b,i})=>`<button class="b-btn${i===currentBoutique?' active':''}" onclick="switchBoutique(${i})">${b.emoji} ${b.nom.split('—')[0].split(' ')[0]}</button>`).join('')
+  + `<button class="b-btn${currentBoutique>=BOUTIQUES.length?' active':''}" onclick="switchBoutique(${BOUTIQUES.length})">🏢 Entreprise</button>`
   + `<button class="b-btn" onclick="openNewBoutique()" style="background:rgba(255,255,255,0.04);border-style:dashed">＋</button>`;
 }
 
@@ -515,79 +793,175 @@ function switchBoutique(idx){
 // ═══════════════════════════════════════════════════════════
 // STATS
 // ═══════════════════════════════════════════════════════════
+function saleIdentityKey(ref,nom){
+  const r=String(ref||'').trim();
+  if(r) return 'REF:'+r;
+  return 'NOM:'+String(nom||'').trim().toLowerCase();
+}
+
+function computeStoreCATotals(prods, sh, mc){
+  prods=prods||[]; sh=sh||[]; mc=mc||{};
+  const byMonth={};
+  let total=0;
+  const tracked={};
+  sh.forEach(v=>{
+    const amount=Number(v.amount)||0, qty=Number(v.qty)||0;
+    total+=amount;
+    if(!byMonth[v.month]) byMonth[v.month]=0;
+    byMonth[v.month]+=amount;
+    const k=saleIdentityKey(v.ref,v.nom);
+    tracked[k]=(tracked[k]||0)+qty;
+  });
+  const curKey=monthKey(new Date());
+  prods.forEach(p=>{
+    const missing=(Number(p.sold)||0)-(tracked[saleIdentityKey(p.ref,p.nom)]||0);
+    if(missing>0){
+      const amount=missing*(Number(p.prix)||0);
+      total+=amount;
+      byMonth[curKey]=(byMonth[curKey]||0)+amount;
+    }
+  });
+  Object.keys(mc).forEach(m=>{
+    const amount=Number(mc[m])||0;
+    total+=amount;
+    byMonth[m]=(byMonth[m]||0)+amount;
+  });
+  return {total,byMonth};
+}
+
+
+function getRecordedMonthCA(data,mk){
+  data=data||{};
+  let sales=0;
+  const records=[];
+  (data.salesHistory||[]).forEach((v,index)=>{
+    if(v.month!==mk) return;
+    const amount=Number(v.amount)||0;
+    sales+=amount;
+    records.push({
+      index,
+      ref:String(v.ref||''),
+      nom:String(v.nom||v.ref||'Ancienne vente'),
+      qty:Number(v.qty)||0,
+      amount,
+      date:v.date||''
+    });
+  });
+  const manual=Number((data.manualCA||{})[mk]||0);
+  return {sales,manual,total:sales+manual,records};
+}
+
+function openCAAudit(){
+  document.getElementById('ca-audit-month').value=monthKey(new Date());
+  renderCAAudit();
+  document.getElementById('caAuditModal').classList.add('open');
+}
+
+function renderCAAudit(){
+  const mk=document.getElementById('ca-audit-month').value;
+  const el=document.getElementById('caAuditContent');
+  if(!mk||!el) return;
+  const audit=getRecordedMonthCA({salesHistory,manualCA},mk);
+
+  const recordsHtml=audit.records.length
+    ? audit.records.map(r=>`<div class="dash-row">
+        <span class="dash-lbl">
+          ${r.nom}
+          <div style="font-size:10px;color:var(--text3)">${r.qty} article${r.qty>1?'s':''}${r.date?' · '+new Date(r.date).toLocaleDateString('fr-FR'):''}</div>
+        </span>
+        <span class="dash-val">${r.amount.toFixed(2)} €
+          <button onclick="deleteCAAuditSale(${r.index},'${mk}')" style="border:0;background:transparent;color:var(--red);cursor:pointer;margin-left:6px">🗑️</button>
+        </span>
+      </div>`).join('')
+    : '<div style="font-size:12px;color:var(--text3);padding:8px 0">Aucune ligne de vente détaillée.</div>';
+
+  const manualHtml=audit.manual!==0
+    ? `<div class="dash-row">
+        <span class="dash-lbl">CA forfaitaire / ancienne saisie manuelle</span>
+        <span class="dash-val">${audit.manual.toFixed(2)} €
+          <button onclick="deleteCAAuditManual('${mk}')" style="border:0;background:transparent;color:var(--red);cursor:pointer;margin-left:6px">🗑️</button>
+        </span>
+      </div>`
+    : '<div style="font-size:12px;color:var(--text3);padding:8px 0">Aucun CA forfaitaire enregistré.</div>';
+
+  el.innerHTML=`<div class="dash-card" style="margin:0">
+    <div class="dash-title">${fmtMonth(mk)} — ${BOUTIQUES[currentBoutique]?.nom||'Boutique'}</div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:8px">
+      Le total ci-dessous est exactement celui utilisé par l’onglet Entreprise.
+    </div>
+    ${recordsHtml}
+    ${manualHtml}
+    <div class="dash-row" style="border-top:2px solid var(--rose-framboise);margin-top:8px;padding-top:9px">
+      <span class="dash-lbl" style="font-weight:600">CA total enregistré</span>
+      <span class="dash-val ok" style="font-size:17px">${audit.total.toFixed(2)} €</span>
+    </div>
+  </div>`;
+}
+
+function deleteCAAuditSale(index,mk){
+  const sale=salesHistory[index];
+  if(!sale) return;
+  if(!confirm(`Supprimer définitivement la ligne de vente de ${sale.nom||sale.ref||'cet article'} (${Number(sale.amount||0).toFixed(2)} €) ?`)) return;
+  salesHistory.splice(index,1);
+  saveData();
+  updateStats();
+  renderStats();
+  renderCAAudit();
+  showToast('Ligne de vente supprimée');
+}
+
+function deleteCAAuditManual(mk){
+  const amount=Number(manualCA[mk]||0);
+  if(!amount) return;
+  if(!confirm(`Supprimer le CA forfaitaire de ${amount.toFixed(2)} € pour ${fmtMonth(mk)} ?`)) return;
+  delete manualCA[mk];
+  saveData();
+  updateStats();
+  renderStats();
+  renderCAAudit();
+  showToast('CA forfaitaire supprimé');
+}
+
 function updateStats(){
-  // Statistiques de la boutique actuellement sélectionnée uniquement
-  const valStock = products.reduce((s,p)=>s+(Number(p.qty)||0)*(Number(p.prix)||0),0);
+  const valStock = products.reduce((sum,p)=>sum+(Number(p.qty)||0)*(Number(p.prix)||0),0);
   document.getElementById('s-valeur').textContent = valStock.toFixed(2)+' €';
 
-  const totalSold = products.reduce((s,p)=>s+(Number(p.sold)||0),0);
-  const caProduits = products.reduce((s,p)=>s+(Number(p.sold)||0)*(Number(p.prix)||0),0);
-  const caForfeits = Object.values(manualCA).reduce((s,v)=>s+(Number(v)||0),0);
-  const caTotal = caProduits + caForfeits;
+  const totalSold = products.reduce((sum,p)=>sum+(Number(p.sold)||0),0);
+  const totals=computeStoreCATotals(products,salesHistory,manualCA);
 
   document.getElementById('s-vendu-nb').textContent = totalSold;
-  document.getElementById('s-ca').textContent = caTotal.toFixed(2)+' €';
-
-  const qtyTotal = products.reduce((s,p)=>s+(Number(p.qty)||0),0);
-  document.getElementById('s-qty-total').textContent = qtyTotal;
+  document.getElementById('s-ca').textContent = totals.total.toFixed(2)+' €';
+  document.getElementById('s-qty-total').textContent = products.reduce((sum,p)=>sum+(Number(p.qty)||0),0);
 
   const now=new Date();
   const curKey=monthKey(now);
   const prevKey=monthKey(new Date(now.getFullYear(),now.getMonth()-1,1));
-  let caMois=0, caPrev=0;
-
-  salesHistory.forEach(s=>{
-    if(s.month===curKey) caMois += Number(s.amount)||0;
-    if(s.month===prevKey) caPrev += Number(s.amount)||0;
-  });
-  caMois += Number(manualCA[curKey]||0);
-  caPrev += Number(manualCA[prevKey]||0);
-
-  document.getElementById('s-ca-mois').textContent = caMois.toFixed(2)+' €';
-  document.getElementById('s-ca-prev').textContent = caPrev.toFixed(2)+' €';
+  document.getElementById('s-ca-mois').textContent = Number(totals.byMonth[curKey]||0).toFixed(2)+' €';
+  document.getElementById('s-ca-prev').textContent = Number(totals.byMonth[prevKey]||0).toFixed(2)+' €';
   document.getElementById('s-ca-mois-lbl').textContent = 'CA '+fmtMonth(curKey);
   document.getElementById('s-ca-prev-lbl').textContent = fmtMonth(prevKey);
 }
 
 function updateGlobalStats(){
-  // Statistiques cumulées de toutes les boutiques, utilisées uniquement dans l'onglet global 📊
-  let totalSold=0;
-  let totalCA=0;
-  let totalStockValue=0;
-  let totalQty=0;
-
+  let totalSold=0,totalCA=0,totalStockValue=0,totalQty=0;
   const now=new Date();
   const curKey=monthKey(now);
   const prevKey=monthKey(new Date(now.getFullYear(),now.getMonth()-1,1));
-
-  let caMois=0;
-  let caPrev=0;
+  let caMois=0,caPrev=0;
 
   BOUTIQUES.forEach(b=>{
     try{
       const raw=localStorage.getItem(b.storageKey);
       if(!raw) return;
-
       const data=JSON.parse(raw);
-      const prods=data.stocks||[];
-      const sh=data.salesHistory||[];
-      const mc=data.manualCA||{};
-
-      totalSold += prods.reduce((s,p)=>s+(Number(p.sold)||0),0);
-      totalStockValue += prods.reduce((s,p)=>s+((Number(p.qty)||0)*(Number(p.prix)||0)),0);
-      totalQty += prods.reduce((s,p)=>s+(Number(p.qty)||0),0);
-
-      totalCA += prods.reduce((s,p)=>s+((Number(p.sold)||0)*(Number(p.prix)||0)),0);
-      totalCA += Object.values(mc).reduce((s,v)=>s+(Number(v)||0),0);
-
-      sh.forEach(v=>{
-        if(v.month===curKey) caMois += Number(v.amount)||0;
-        if(v.month===prevKey) caPrev += Number(v.amount)||0;
-      });
-
-      caMois += Number(mc[curKey]||0);
-      caPrev += Number(mc[prevKey]||0);
-
+      const prods=data.stocks||[], sh=data.salesHistory||[], mc=data.manualCA||{};
+      totalSold += prods.reduce((sum,p)=>sum+(Number(p.sold)||0),0);
+      totalStockValue += prods.reduce((sum,p)=>sum+(Number(p.qty)||0)*(Number(p.prix)||0),0);
+      totalQty += prods.reduce((sum,p)=>sum+(Number(p.qty)||0),0);
+      const totals=computeStoreCATotals(prods,sh,mc);
+      totalCA += totals.total;
+      caMois += Number(totals.byMonth[curKey]||0);
+      caPrev += Number(totals.byMonth[prevKey]||0);
     }catch(e){}
   });
 
@@ -595,7 +969,6 @@ function updateGlobalStats(){
   document.getElementById('s-ca').textContent = totalCA.toFixed(2)+' €';
   document.getElementById('s-valeur').textContent = totalStockValue.toFixed(2)+' €';
   document.getElementById('s-qty-total').textContent = totalQty;
-
   document.getElementById('s-ca-mois').textContent = caMois.toFixed(2)+' €';
   document.getElementById('s-ca-prev').textContent = caPrev.toFixed(2)+' €';
   document.getElementById('s-ca-mois-lbl').textContent = 'CA global '+fmtMonth(curKey);
@@ -661,7 +1034,10 @@ function renderList(){
       </div>
       <div class="status-bar">
         <span class="badge ${bc}" id="badge-${idx}">${bt}</span>
-        <span class="edit-link" onclick="openEdit(${idx})">Modifier ›</span>
+        <span class="product-actions">
+          <span class="edit-link" onclick="openEdit(${idx})">Modifier ›</span>
+          <span class="delete-link" onclick="deleteProductByIndex(${idx})">🗑️ Supprimer</span>
+        </span>
       </div>
       <div class="info-bar">
         <div class="info-cell" style="flex:1.4">
@@ -738,21 +1114,24 @@ function renderStats(){
   salesHistory.forEach(s=>{
     if(!byMonth[s.month]) byMonth[s.month]={qty:0,amount:0,prods:{},manual:0};
     byMonth[s.month].qty+=s.qty; byMonth[s.month].amount+=s.amount;
-    if(!byMonth[s.month].prods[s.ref]) byMonth[s.month].prods[s.ref]={nom:s.nom,qty:0,amount:0};
-    byMonth[s.month].prods[s.ref].qty+=s.qty; byMonth[s.month].prods[s.ref].amount+=s.amount;
+    const pKey=saleIdentityKey(s.ref,s.nom);
+    if(!byMonth[s.month].prods[pKey]) byMonth[s.month].prods[pKey]={identity:pKey,ref:s.ref||'',nom:s.nom||s.ref||'Article',qty:0,amount:0};
+    byMonth[s.month].prods[pKey].qty+=Number(s.qty)||0; byMonth[s.month].prods[pKey].amount+=Number(s.amount)||0;
   });
 
   // 2. Ventes issues de sold sur les produits mais absentes de salesHistory
   // (saisie manuelle, import JSON, etc.)
   const soldInHistory = {};
   salesHistory.forEach(s=>{
-    if(!soldInHistory[s.ref]) soldInHistory[s.ref]=0;
-    soldInHistory[s.ref]+=s.qty;
+    const pKey=saleIdentityKey(s.ref,s.nom);
+    if(!soldInHistory[pKey]) soldInHistory[pKey]=0;
+    soldInHistory[pKey]+=Number(s.qty)||0;
   });
   const now = new Date();
   const curKey = monthKey(now);
   products.forEach(p=>{
-    const soldTracked = soldInHistory[p.ref]||0;
+    const pKey = saleIdentityKey(p.ref,p.nom);
+    const soldTracked = soldInHistory[pKey]||0;
     const soldTotal   = p.sold||0;
     const manquant    = soldTotal - soldTracked;
     if(manquant > 0 && p.prix > 0){
@@ -760,9 +1139,9 @@ function renderStats(){
       if(!byMonth[curKey]) byMonth[curKey]={qty:0,amount:0,prods:{},manual:0};
       byMonth[curKey].qty    += manquant;
       byMonth[curKey].amount += manquant * p.prix;
-      if(!byMonth[curKey].prods[p.ref]) byMonth[curKey].prods[p.ref]={nom:p.nom,qty:0,amount:0};
-      byMonth[curKey].prods[p.ref].qty    += manquant;
-      byMonth[curKey].prods[p.ref].amount += manquant * p.prix;
+      if(!byMonth[curKey].prods[pKey]) byMonth[curKey].prods[pKey]={identity:pKey,ref:p.ref||'',nom:p.nom||p.ref||'Article',qty:0,amount:0};
+      byMonth[curKey].prods[pKey].qty    += manquant;
+      byMonth[curKey].prods[pKey].amount += manquant * p.prix;
     }
   });
 
@@ -773,7 +1152,10 @@ function renderStats(){
   });
 
   const months=Object.keys(byMonth).sort().reverse();
-  const btnAjout=`<div style="padding:0 0 12px"><button onclick="openManualCA()" style="width:100%;padding:13px;border-radius:var(--radius-sm);border:1.5px dashed var(--border);background:transparent;color:var(--text2);font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer">+ Ajouter un CA forfaitaire</button></div>`;
+  const btnAjout=`<div style="padding:0 0 12px;display:grid;gap:8px">
+    <button onclick="openManualCA()" style="width:100%;padding:13px;border-radius:var(--radius-sm);border:1.5px dashed var(--border);background:transparent;color:var(--text2);font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer">+ Ajouter un CA forfaitaire</button>
+    <button onclick="openCAAudit()" style="width:100%;padding:13px;border-radius:var(--radius-sm);border:1px solid var(--rose-framboise);background:var(--card);color:var(--rose-framboise);font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer">🔎 Contrôler l’origine du CA</button>
+  </div>`;
   if(!months.length){ el.innerHTML=btnAjout+`<div class="empty"><div class="empty-icon">📊</div>Aucune vente enregistrée.</div>`; return; }
   const maxCA=Math.max(...months.map(m=>byMonth[m].amount));
   el.innerHTML=btnAjout+months.map(m=>{
@@ -787,10 +1169,96 @@ function renderStats(){
       <div class="month-bar-bg"><div class="month-bar" style="width:${barW}%"></div></div>
       <div class="month-sub">${d.qty} article${d.qty>1?'s':''} vendu${d.qty>1?'s':''}</div>
       ${starLine}
-      ${top.map(p=>`<div class="month-prod"><span class="month-prod-nom">${p.nom}</span><span class="month-prod-val">${p.qty} × ${(p.amount/p.qty).toFixed(0)} € = ${p.amount.toFixed(2)} €</span></div>`).join('')}
+      ${top.map(p=>`<div class="month-prod"><span class="month-prod-nom">${p.nom}</span><span class="month-prod-val">${p.qty} × ${(p.amount/Math.max(1,p.qty)).toFixed(2)} € = ${p.amount.toFixed(2)} € <button onclick="openStatSaleEditor('${m}','${encodeURIComponent(p.identity)}')" style="margin-left:7px;border:0;background:transparent;color:var(--rose-framboise);cursor:pointer;font-size:13px" title="Modifier cette vente">✏️</button></span></div>`).join('')}
       ${manuelLine}
     </div>`;
   }).join('');
+}
+
+let statSaleEditOriginalQty=0;
+
+function openStatSaleEditor(month, encodedIdentity){
+  const identity=decodeURIComponent(encodedIdentity);
+  const entries=salesHistory.filter(v=>v.month===month && saleIdentityKey(v.ref,v.nom)===identity);
+  let qty=entries.reduce((sum,v)=>sum+(Number(v.qty)||0),0);
+  let amount=entries.reduce((sum,v)=>sum+(Number(v.amount)||0),0);
+  const prod=products.find(x=>saleIdentityKey(x.ref,x.nom)===identity);
+  let ref=entries[0]?.ref||prod?.ref||'';
+  let nom=entries[0]?.nom||prod?.nom||ref||'Article';
+
+  // Certaines anciennes ventes existent uniquement dans le compteur « vendu » du produit
+  // et ne possèdent pas encore de ligne dans salesHistory. Elles sont affichées dans le
+  // mois courant par renderStats(). Il faut les inclure dans la quantité d'origine afin
+  // qu'un déplacement vers un autre mois ne les laisse pas également dans le mois courant.
+  if(prod && month===monthKey(new Date())){
+    const trackedAllMonths=salesHistory
+      .filter(v=>saleIdentityKey(v.ref,v.nom)===identity)
+      .reduce((sum,v)=>sum+(Number(v.qty)||0),0);
+    const implicitQty=Math.max(0,(Number(prod.sold)||0)-trackedAllMonths);
+    if(implicitQty>0){
+      qty+=implicitQty;
+      amount+=implicitQty*(Number(prod.prix)||0);
+    }
+  }
+
+  statSaleEditOriginalQty=qty;
+  document.getElementById('ess-original-month').value=month;
+  document.getElementById('ess-month-display').value=month;
+  document.getElementById('ess-identity').value=identity;
+  document.getElementById('ess-product-label').textContent=nom||ref||'Article';
+  document.getElementById('ess-qty').value=qty;
+  document.getElementById('ess-price').value=qty? (amount/qty).toFixed(2) : '';
+  document.getElementById('editStatSaleModal').classList.add('open');
+}
+
+function saveStatSaleEdit(){
+  const originalMonth=document.getElementById('ess-original-month').value;
+  const newMonth=document.getElementById('ess-month-display').value;
+  const identity=document.getElementById('ess-identity').value;
+  const qty=Math.max(0,Math.floor(Number(document.getElementById('ess-qty').value)||0));
+  const price=Number(document.getElementById('ess-price').value)||0;
+  if(!originalMonth || !newMonth || price<0){ showToast('⚠️ Valeurs invalides'); return; }
+
+  // Rechercher les ventes dans leur mois d'origine, même si le mois est modifié dans la fenêtre.
+  const existing=salesHistory.filter(v=>v.month===originalMonth && saleIdentityKey(v.ref,v.nom)===identity);
+  // Utiliser la quantité réellement affichée avant modification, y compris les anciennes
+  // ventes implicites absentes de salesHistory. Ainsi, changer uniquement le mois ne
+  // modifie ni le stock ni le compteur vendu et ne crée aucun doublon.
+  const oldQty=statSaleEditOriginalQty;
+  const sample=existing[0];
+  const prod=products.find(p=>saleIdentityKey(p.ref,p.nom)===identity);
+  const ref=sample?.ref||prod?.ref||'';
+  const nom=sample?.nom||prod?.nom||ref||'Article';
+
+  // Retirer l'ancien enregistrement du mois d'origine.
+  salesHistory=salesHistory.filter(v=>!(v.month===originalMonth && saleIdentityKey(v.ref,v.nom)===identity));
+
+  if(qty>0){
+    // Conserver autant que possible le jour de vente, mais l'affecter au nouveau mois.
+    let day=1;
+    if(sample?.date){
+      const oldDate=new Date(sample.date);
+      if(!isNaN(oldDate)) day=oldDate.getDate();
+    }
+    const [year,monthNumber]=newMonth.split('-').map(Number);
+    const lastDay=new Date(year,monthNumber,0).getDate();
+    day=Math.min(Math.max(1,day),lastDay);
+    const date=new Date(year,monthNumber-1,day,12,0,0).toISOString();
+    salesHistory.push({month:newMonth,ref,nom,qty,amount:qty*price,date});
+  }
+
+  // Le stock ne change que si la quantité totale vendue est modifiée.
+  // Un simple déplacement de juillet vers août ne modifie donc pas le stock.
+  if(prod){
+    const delta=qty-oldQty;
+    prod.sold=Math.max(0,(Number(prod.sold)||0)+delta);
+    prod.qty=Math.max(0,(Number(prod.qty)||0)-delta);
+  }
+
+  saveData();
+  document.getElementById('editStatSaleModal').classList.remove('open');
+  renderStats(); updateStats();
+  showToast(originalMonth===newMonth?'✓ Vente et chiffre d’affaires corrigés':'✓ Vente déplacée vers '+fmtMonth(newMonth));
 }
 
 function openManualCA(){ const now=new Date(); document.getElementById('mca-month').value=monthKey(now); document.getElementById('mca-amount').value=manualCA[monthKey(now)]||''; document.getElementById('manualCAModal').classList.add('open'); }
@@ -804,24 +1272,28 @@ function renderResult(){
   const el=document.getElementById('resultContent');
   const byMonth={};
 
-  // Ventes via salesHistory
-  salesHistory.forEach(s=>{ if(!byMonth[s.month]) byMonth[s.month]=0; byMonth[s.month]+=s.amount; });
-
-  // Ventes dans sold mais absentes de salesHistory → rattacher au mois courant
-  const soldInHistory={};
-  salesHistory.forEach(s=>{ if(!soldInHistory[s.ref]) soldInHistory[s.ref]=0; soldInHistory[s.ref]+=s.qty; });
-  const curKey=monthKey(new Date());
-  products.forEach(p=>{
-    const manquant=(p.sold||0)-(soldInHistory[p.ref]||0);
-    if(manquant>0&&p.prix>0){
-      if(!byMonth[curKey]) byMonth[curKey]=0;
-      byMonth[curKey]+=manquant*p.prix;
-    }
+  // Source unique et cohérente :
+  // uniquement les ventes réellement enregistrées dans salesHistory
+  // et les CA forfaitaires saisis volontairement.
+  salesHistory.forEach(s=>{
+    if(!s.month) return;
+    if(!byMonth[s.month]) byMonth[s.month]=0;
+    byMonth[s.month]+=Number(s.amount)||0;
   });
 
-  Object.keys(manualCA).forEach(m=>{ if(!byMonth[m]) byMonth[m]=0; byMonth[m]+=manualCA[m]; });
+  Object.keys(manualCA).forEach(m=>{
+    const amount=Number(manualCA[m])||0;
+    if(amount===0) return;
+    if(!byMonth[m]) byMonth[m]=0;
+    byMonth[m]+=amount;
+  });
+
+  // Ne pas afficher les mois dont le CA est réellement nul.
+  Object.keys(byMonth).forEach(m=>{
+    if(Math.abs(Number(byMonth[m])||0)<0.005) delete byMonth[m];
+  });
   const months=Object.keys(byMonth).sort().reverse();
-  if(!months.length){ el.innerHTML=`<div class="empty"><div class="empty-icon">💰</div>Aucune donnée disponible.</div>`; return; }
+  if(!months.length){ el.innerHTML=`<div class="empty"><div class="empty-icon">💰</div>Aucune vente ni CA forfaitaire enregistré pour cette boutique.</div>`; return; }
   const byYear={};
   months.forEach(m=>{ const y=m.slice(0,4); if(!byYear[y]) byYear[y]=[]; byYear[y].push(m); });
   const years=Object.keys(byYear).sort().reverse();
@@ -834,7 +1306,7 @@ function renderResult(){
     const annualCard=`<div class="result-card" style="border:2px solid var(--amber);background:var(--amber-pale);margin-bottom:14px">
       <div class="result-header"><span class="result-month" style="font-size:19px">📅 Cumul ${year}</span><span class="result-net ${cumClass}" style="font-size:20px">${cumNet.toFixed(2)} €</span></div>
       <div class="result-row"><span class="result-row-lbl">CA total ${year}</span><span class="result-row-val">${cumCA.toFixed(2)} €</span></div>
-      <div class="result-row"><span class="result-row-lbl">− Commissions 20%</span><span class="result-row-val minus">− ${cumComm.toFixed(2)} €</span></div>
+      <div class="result-row"><span class="result-row-lbl">− Commissions ${(getBoutiqueMonthlyTerms(BOUTIQUES[currentBoutique],mY[0]).tauxCommission*100).toFixed(1)}%</span><span class="result-row-val minus">− ${cumComm.toFixed(2)} €</span></div>
       <div class="result-row"><span class="result-row-lbl">− Loyers</span><span class="result-row-val minus">− ${cumLoyer.toFixed(2)} €</span></div>
       <div class="result-row"><span class="result-row-lbl">− URSSAF 12,3%</span><span class="result-row-val urssaf">− ${cumUrssaf.toFixed(2)} €</span></div>
       <div class="result-row total-line" style="background:rgba(194,24,91,0.12)"><span class="result-row-lbl" style="font-weight:600">💶 Reste net annuel</span><span class="result-net ${cumClass}" style="font-size:18px;font-weight:600">${cumNet.toFixed(2)} €</span></div>
@@ -851,9 +1323,9 @@ function renderResult(){
       return `<div class="result-card">
         <div class="result-header"><span class="result-month">${fmtMonth(m)}</span><span class="result-net ${nc}">${r.net.toFixed(2)} €</span></div>
         <div class="result-row"><span class="result-row-lbl">CA du mois</span><span class="result-row-val">${r.ca.toFixed(2)} €</span></div>
-        <div class="result-row"><span class="result-row-lbl">− Commission ${(BOUTIQUES[currentBoutique].commission*100).toFixed(0)}%</span><span class="result-row-val minus">− ${r.commission.toFixed(2)} €</span></div>
+        <div class="result-row"><span class="result-row-lbl">− Commission ${(r.tauxCommission*100).toFixed(1)}%${r.conditionsMensuelles?' (mois)':''}</span><span class="result-row-val minus">− ${r.commission.toFixed(2)} €</span></div>
         <div class="result-row" style="background:rgba(194,24,91,0.07)"><span class="result-row-lbl" style="font-weight:500">💳 Virement</span><span class="result-row-val" style="color:var(--amber-dark);font-weight:600">${r.virementLBDA.toFixed(2)} €</span></div>
-        <div class="result-row"><span class="result-row-lbl">− Loyer${loyerNote}</span><span class="result-row-val minus">− ${r.loyer.toFixed(2)} €</span></div>
+        <div class="result-row"><span class="result-row-lbl">− Loyer${r.avantOuverture?' (avant ouverture)':loyerNote}</span><span class="result-row-val minus">− ${r.loyer.toFixed(2)} €</span></div>
         <div class="result-info">Base avant URSSAF : ${r.caApres.toFixed(2)} €</div>
         <div class="result-row"><span class="result-row-lbl">− URSSAF 12,3%</span><span class="result-row-val urssaf">− ${r.urssaf.toFixed(2)} €</span></div>
         <div class="result-row total-line"><span class="result-row-lbl">💶 Reste net</span><span class="result-net ${nc}" style="font-size:16px">${r.net.toFixed(2)} €</span></div>
@@ -883,13 +1355,70 @@ function renderHistory(){
 // ═══════════════════════════════════════════════════════════
 // HISTORIQUE GLOBAL MENSUEL
 // ═══════════════════════════════════════════════════════════
-const GLOBAL_HIST_KEY = 'recreaju_global_history';
+const GLOBAL_HIST_KEY = 'bougies_paula_global_history';
 
 function loadGlobalHistory(){
   try { return JSON.parse(localStorage.getItem(GLOBAL_HIST_KEY)||'{}'); } catch(e){ return {}; }
 }
 function saveGlobalHistory(hist){
   try { localStorage.setItem(GLOBAL_HIST_KEY, JSON.stringify(hist)); } catch(e){}
+}
+
+// État de clôture des mois globaux
+const GLOBAL_CLOSED_KEY = 'bougies_paula_global_closed_months_v76';
+function loadClosedGlobalMonths(){
+  try { return JSON.parse(localStorage.getItem(GLOBAL_CLOSED_KEY)||'{}'); } catch(e){ return {}; }
+}
+function saveClosedGlobalMonths(v){
+  try { localStorage.setItem(GLOBAL_CLOSED_KEY, JSON.stringify(v)); } catch(e){}
+}
+
+// Calcule un mois global directement depuis les ventes de chaque boutique.
+// C'est la même base que le « Global » affiché en haut de l'onglet Entreprise.
+function computeLiveGlobalMonth(mk){
+  let ca=0, comm=0, virement=0, loyer=0, urssaf=0, net=0;
+  BOUTIQUES.forEach(b=>{
+    try{
+      const data=JSON.parse(localStorage.getItem(b.storageKey)||'{}');
+      const caBout=getRecordedMonthCA(data,mk).total;
+      const r=calcResultForBoutique(caBout,mk,b);
+      ca+=r.ca; comm+=r.commission; virement+=r.virementLBDA;
+      loyer+=r.loyer; urssaf+=r.urssaf; net+=r.net;
+    }catch(e){}
+  });
+  return {
+    ca:parseFloat(ca.toFixed(2)), comm:parseFloat(comm.toFixed(2)),
+    virement:parseFloat(virement.toFixed(2)), loyer:parseFloat(loyer.toFixed(2)),
+    urssaf:parseFloat(urssaf.toFixed(2)), net:parseFloat(net.toFixed(2)),
+    live:true
+  };
+}
+
+function getAllGlobalMonthKeys(){
+  const keys=new Set(Object.keys(loadGlobalHistory()));
+  BOUTIQUES.forEach(b=>{
+    try{
+      const data=JSON.parse(localStorage.getItem(b.storageKey)||'{}');
+      (data.salesHistory||[]).forEach(x=>{ if(x.month) keys.add(x.month); });
+      Object.keys(data.manualCA||{}).forEach(k=>keys.add(k));
+    }catch(e){}
+  });
+  keys.add(monthKey(new Date()));
+  return [...keys].sort().reverse();
+}
+
+function closeGlobalMonth(mk){
+  if(!confirm(`Clôturer ${fmtMonth(mk)} ? Les chiffres seront figés jusqu'à un éventuel déverrouillage.`)) return;
+  const hist=loadGlobalHistory();
+  hist[mk]={...computeLiveGlobalMonth(mk),auto:false,closedAt:new Date().toISOString()};
+  saveGlobalHistory(hist);
+  const closed=loadClosedGlobalMonths(); closed[mk]=true; saveClosedGlobalMonths(closed);
+  renderDashboard(); showToast(`🔒 ${fmtMonth(mk)} clôturé`);
+}
+function unlockGlobalMonth(mk){
+  if(!confirm(`Déverrouiller ${fmtMonth(mk)} ? Les chiffres seront de nouveau recalculés en direct.`)) return;
+  const closed=loadClosedGlobalMonths(); delete closed[mk]; saveClosedGlobalMonths(closed);
+  renderDashboard(); showToast(`🔓 ${fmtMonth(mk)} déverrouillé`);
 }
 
 function autoSnapshotGlobal(curKey){
@@ -958,6 +1487,7 @@ function saveEditGlobalHist(){
     auto: false
   };
   saveGlobalHistory(hist);
+  const closed=loadClosedGlobalMonths(); closed[mk]=true; saveClosedGlobalMonths(closed);
   document.getElementById('ghistModal').classList.remove('open');
   renderDashboard();
   showToast(`✓ ${fmtMonth(mk)} enregistré`);
@@ -967,8 +1497,24 @@ function deleteGlobalHist(mk){
   const hist = loadGlobalHistory();
   delete hist[mk];
   saveGlobalHistory(hist);
+  const closed=loadClosedGlobalMonths(); delete closed[mk]; saveClosedGlobalMonths(closed);
   renderDashboard();
   showToast('Entrée supprimée');
+}
+
+const ENTERPRISE_OBJECTIVE_KEY='bougies_paula_objectif_net_v7';
+function getEnterpriseObjective(){ return Number(localStorage.getItem(ENTERPRISE_OBJECTIVE_KEY)||2000); }
+function openEnterpriseObjective(){ document.getElementById('objective-net').value=getEnterpriseObjective(); document.getElementById('objectiveModal').classList.add('open'); }
+function saveEnterpriseObjective(){ const v=Number(document.getElementById('objective-net').value); if(!Number.isFinite(v)||v<0){showToast('⚠️ Objectif invalide');return;} localStorage.setItem(ENTERPRISE_OBJECTIVE_KEY,String(v)); document.getElementById('objectiveModal').classList.remove('open'); renderDashboard(); showToast('🎯 Objectif enregistré'); }
+function estimateGlobalProjection(date){
+  const mk=monthKey(date),rows=BOUTIQUES.map((b,i)=>({b,i})).filter(x=>boutiqueIncludedInForecast(x.b,mk)).map(x=>projectionForBoutique(x.i,date,getBoutiqueMonthCA(x.i,mk),true));
+  return {ca:rows.reduce((s,x)=>s+x.projectedCA,0),net:rows.reduce((s,x)=>s+x.r.net,0),rows};
+}
+function requiredGlobalCAForNet(target,mk){
+  let lo=0,hi=Math.max(1000,target*4+5000);
+  const active=BOUTIQUES.filter(b=>boutiqueIncludedInForecast(b,mk)); const globalNet=ca=>{ const w=1/Math.max(1,active.length); return active.reduce((s,b)=>s+calcResultForBoutique(ca*w,mk,b).net,0); };
+  while(globalNet(hi)<target&&hi<1e7) hi*=2;
+  for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(globalNet(mid)<target)lo=mid;else hi=mid;} return hi;
 }
 
 function renderDashboard(){
@@ -987,6 +1533,7 @@ function renderDashboard(){
   let totalPrevCA=0, totalPrevComm=0, totalPrevVirement=0, totalPrevLoyer=0, totalPrevUrssaf=0, totalPrevNet=0;
 
   const lignes=BOUTIQUES.map((b,i)=>{
+    if(!boutiqueExistsInMonth(b,curKey)) return null;
     try {
       const raw=localStorage.getItem(b.storageKey);
       if(!raw) return {b,caMois:0,caPrev:0,valStock:0,qty:0,rMois:calcResultForBoutique(0,curKey,b),rPrev:calcResultForBoutique(0,prevKey,b)};
@@ -994,9 +1541,10 @@ function renderDashboard(){
       const prods=data.stocks||[];
       const sh=data.salesHistory||[];
       const mc=data.manualCA||{};
-      let caMois=0,caPrev=0;
-      sh.forEach(s=>{ if(s.month===curKey) caMois+=s.amount; if(s.month===prevKey) caPrev+=s.amount; });
-      caMois+=mc[curKey]||0; caPrev+=mc[prevKey]||0;
+      const currentAudit=getRecordedMonthCA(data,curKey);
+      const previousAudit=getRecordedMonthCA(data,prevKey);
+      const caMois=currentAudit.total;
+      const caPrev=previousAudit.total;
       const valStock=prods.reduce((s,p)=>s+p.qty*p.prix,0);
       const qty=prods.reduce((s,p)=>s+p.qty,0);
       const rMois=calcResultForBoutique(caMois,curKey,b);
@@ -1006,14 +1554,31 @@ function renderDashboard(){
       totalPrevCA+=caPrev; totalPrevComm+=rPrev.commission; totalPrevVirement+=rPrev.virementLBDA; totalPrevLoyer+=rPrev.loyer; totalPrevUrssaf+=rPrev.urssaf; totalPrevNet+=rPrev.net;
       return {b,caMois,caPrev,valStock,qty,rMois,rPrev};
     } catch(e){ return {b,caMois:0,caPrev:0,valStock:0,qty:0,rMois:calcResultForBoutique(0,curKey,b),rPrev:calcResultForBoutique(0,prevKey,b)}; }
-  });
+  }).filter(Boolean);
 
   const netClass=totalNet>=0?'ok':'';
   const prevNetClass=totalPrevNet>=0?'ok':'';
 
+  const objective=getEnterpriseObjective();
+  const proj=estimateGlobalProjection(now);
+  const requiredCA=requiredGlobalCAForNet(objective,curKey);
+  const remainingCA=Math.max(0,requiredCA-totalMois);
+  const lastDay=new Date(now.getFullYear(),now.getMonth()+1,0);
+  const remainingDays=Math.max(0,countProjectionDays(new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),lastDay,true));
+  const dailyNeeded=remainingDays?remainingCA/remainingDays:remainingCA;
+  const ranking=[...lignes].sort((a,b)=>b.caMois-a.caMois);
+  const allProducts={};
+  BOUTIQUES.forEach((b,i)=>{if(!boutiqueExistsInMonth(b,curKey))return;try{const d=JSON.parse(localStorage.getItem(b.storageKey)||'{}');(d.salesHistory||[]).filter(x=>x.month===curKey).forEach(x=>{const k=productStatsKey(x.ref,x.nom,(Number(x.amount)||0)/(Number(x.qty)||1));if(!allProducts[k])allProducts[k]={nom:x.nom||x.ref||'Article',qty:0,ca:0};allProducts[k].qty+=Number(x.qty)||0;allProducts[k].ca+=Number(x.amount)||0;});}catch(e){}});
+  const topProducts=Object.values(allProducts).sort((a,b)=>b.qty-a.qty||b.ca-a.ca).slice(0,5);
+  const progress=objective>0?Math.max(0,Math.min(100,totalNet/objective*100)):100;
   el.innerHTML=`
+    <div class="enterprise-hero"><div class="enterprise-hero-title">🏢 Mon Entreprise</div><div class="enterprise-hero-sub">Tableau de bord Bougies Paula — ${fmtMonth(curKey)}</div><div class="kpi-grid"><div class="kpi"><div class="kpi-v">${totalMois.toFixed(2)} €</div><div class="kpi-l">CA actuel</div></div><div class="kpi"><div class="kpi-v">${totalNet.toFixed(2)} €</div><div class="kpi-l">Net actuel estimé</div></div><div class="kpi"><div class="kpi-v">${proj.ca.toFixed(2)} €</div><div class="kpi-l">CA projeté</div></div><div class="kpi"><div class="kpi-v">${proj.net.toFixed(2)} €</div><div class="kpi-l">Net projeté</div></div></div></div>
+    <div class="dash-card"><div class="dash-title">🎯 Objectif mensuel</div><div class="dash-row"><span class="dash-lbl">Objectif net</span><span class="dash-val">${objective.toFixed(2)} €</span></div><div class="dash-row"><span class="dash-lbl">CA total estimé nécessaire</span><span class="dash-val">${requiredCA.toFixed(2)} €</span></div><div class="dash-row"><span class="dash-lbl">CA restant à réaliser</span><span class="dash-val">${remainingCA.toFixed(2)} €</span></div><div class="dash-row"><span class="dash-lbl">Jours hors dimanches restants</span><span class="dash-val">${remainingDays}</span></div><div class="dash-row"><span class="dash-lbl">CA moyen nécessaire par jour</span><span class="dash-val ok">${dailyNeeded.toFixed(2)} €</span></div><div class="progress-bg"><div class="progress-bar" style="width:${progress}%"></div></div><div style="font-size:11px;color:var(--text3);margin:5px 0 10px">Progression estimée : ${progress.toFixed(0)}%</div><button class="enterprise-btn" onclick="openEnterpriseObjective()">Modifier mon objectif</button></div>
+    <div class="dash-card"><div class="dash-title">🏆 Classement des boutiques</div>${ranking.map((l,i)=>`<div class="rank-row"><div class="rank-num">${i+1}</div><div><div style="font-weight:500">${l.b.emoji} ${l.b.nom}</div><div style="font-size:11px;color:var(--text3)">Net : ${l.rMois.net.toFixed(2)} €</div></div><div style="font-weight:600;color:var(--rose-framboise)">${l.caMois.toFixed(2)} €</div></div>`).join('')}</div>
+    <div class="dash-card"><div class="dash-title">⭐ Produits les plus vendus</div>${topProducts.length?topProducts.map((p,i)=>`<div class="rank-row"><div class="rank-num">${i+1}</div><div>${p.nom}</div><div style="text-align:right;font-weight:600">${p.qty} vente${p.qty>1?'s':''}<div style="font-size:11px;color:var(--text3)">${p.ca.toFixed(2)} €</div></div></div>`).join(''):'<div class="empty" style="padding:1rem 0">Aucune vente détaillée ce mois-ci.</div>'}</div>
     <div class="dash-card" style="border:2px solid var(--amber);background:var(--amber-pale);margin-bottom:14px">
       <div class="dash-title">📊 Vue globale — ${fmtMonth(curKey)}</div>
+      <div class="dash-row"><span class="dash-lbl">Taux par boutique</span><span class="dash-val">${BOUTIQUES.filter(b=>boutiqueExistsInMonth(b,curKey)).map(b=>{const t=getBoutiqueMonthlyTerms(b,curKey);return `${b.nom.split('—')[0].trim()} ${(t.tauxCommission*100).toFixed(1)}%`;}).join(' · ')}</span></div>
       <div class="dash-row"><span class="dash-lbl">CA total ce mois</span><span class="dash-val ok">${totalMois.toFixed(2)} €</span></div>
       <div class="dash-row"><span class="dash-lbl">− Commissions (total)</span><span class="dash-val" style="color:var(--red)">− ${totalComm.toFixed(2)} €</span></div>
       <div class="dash-row" style="background:rgba(194,24,91,0.07)"><span class="dash-lbl" style="font-weight:500">💳 Virements attendus</span><span class="dash-val" style="color:var(--amber-dark);font-weight:600">${totalVirement.toFixed(2)} €</span></div>
@@ -1043,7 +1608,8 @@ function renderDashboard(){
     <div class="dash-card">
       <div class="dash-title">${l.b.emoji} ${l.b.nom} — <span style="font-size:13px;font-family:'DM Sans',sans-serif;font-weight:400;color:var(--text3)">${fmtMonth(curKey)}</span></div>
       <div class="dash-row"><span class="dash-lbl">CA du mois</span><span class="dash-val ok">${r.ca.toFixed(2)} €</span></div>
-      <div class="dash-row"><span class="dash-lbl">− Commission ${(l.b.commission*100).toFixed(0)}%</span><span class="dash-val" style="color:var(--red)">− ${r.commission.toFixed(2)} €</span></div>
+      <div class="dash-row"><span class="dash-lbl">Taux de commission appliqué${r.conditionsMensuelles?' (spécifique au mois)':''}</span><span class="dash-val">${(r.tauxCommission*100).toFixed(1)}%</span></div>
+      <div class="dash-row"><span class="dash-lbl">− Commission</span><span class="dash-val" style="color:var(--red)">− ${r.commission.toFixed(2)} €</span></div>
       <div class="dash-row" style="background:rgba(194,24,91,0.07)"><span class="dash-lbl" style="font-weight:500">💳 Virement</span><span class="dash-val" style="color:var(--amber-dark);font-weight:600">${r.virementLBDA.toFixed(2)} €</span></div>
       <div class="dash-row"><span class="dash-lbl">− Loyer${loyerNote}</span><span class="dash-val" style="color:var(--red)">− ${r.loyer.toFixed(2)} €</span></div>
       <div class="dash-row"><span class="dash-lbl" style="font-size:11px;color:var(--text3)">Base avant URSSAF</span><span class="dash-val" style="font-size:12px;color:var(--text3)">${r.caApres.toFixed(2)} €</span></div>
@@ -1062,77 +1628,122 @@ function renderDashboard(){
 
 function renderGlobalHistSection(curKey){
   const hist = loadGlobalHistory();
-  const keys = Object.keys(hist).filter(k => k !== curKey).sort().reverse();
+  const closed = loadClosedGlobalMonths();
+  const keys = getAllGlobalMonthKeys();
+  const now = new Date();
+  const prevKey = monthKey(new Date(now.getFullYear(),now.getMonth()-1,1));
+
+  const entries={};
+  keys.forEach(k=>{
+    const live=computeLiveGlobalMonth(k);
+    // Le mois en cours et le mois précédent restent toujours synchronisés avec
+    // les chiffres du haut. Cela permet notamment de corriger fin juillet une
+    // vente connue début août sans conserver une ancienne photo clôturée.
+    const forceLive = (k===curKey || k===prevKey);
+    if(forceLive) entries[k]={...live,closed:false,synchronised:true};
+    // Pour les mois plus anciens, une clôture conserve la photo validée.
+    else if(closed[k] && hist[k]) entries[k]={...hist[k],closed:true};
+    // Compatibilité : si aucune donnée détaillée n'existe plus, conserver l'ancienne photo.
+    else if(live.ca===0 && hist[k]) entries[k]={...hist[k],closed:false,legacy:true};
+    else entries[k]={...live,closed:false};
+  });
 
   const addBtn = `<div style="padding:0 0 10px">
     <button onclick="openEditGlobalHist('${curKey}')" style="width:100%;padding:12px;border-radius:var(--radius-sm);border:1.5px dashed var(--border);background:transparent;color:var(--text2);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer">
-      + Saisir / corriger un mois manuellement
+      + Saisir / corriger et clôturer un mois manuellement
     </button>
   </div>`;
 
-  if(!keys.length) return `
-    <div class="dash-card" style="margin-top:6px">
-      <div class="dash-title" style="margin-bottom:10px">📅 Historique mensuel global</div>
-      ${addBtn}
-      <div class="empty" style="padding:1rem 0"><div class="empty-icon" style="font-size:28px">📭</div>Aucun mois clôturé pour l'instant</div>
-    </div>`;
+  if(!keys.length) return `<div class="dash-card" style="margin-top:6px"><div class="dash-title">📅 Historique mensuel global</div>${addBtn}</div>`;
 
-  // Cumul annuel
-  const byYear = {};
-  keys.forEach(k=>{ const y=k.slice(0,4); if(!byYear[y]) byYear[y]={ca:0,comm:0,virement:0,loyer:0,urssaf:0,net:0,months:[]}; const e=hist[k]; byYear[y].ca+=e.ca; byYear[y].comm+=e.comm; byYear[y].virement+=e.virement; byYear[y].loyer+=e.loyer; byYear[y].urssaf+=e.urssaf; byYear[y].net+=e.net; byYear[y].months.push(k); });
-  const years = Object.keys(byYear).sort().reverse();
+  const byYear={};
+  keys.forEach(k=>{
+    const y=k.slice(0,4),e=entries[k];
+    if(!byYear[y]) byYear[y]={ca:0,comm:0,virement:0,loyer:0,urssaf:0,net:0,months:[]};
+    ['ca','comm','virement','loyer','urssaf','net'].forEach(x=>byYear[y][x]+=Number(e[x])||0);
+    byYear[y].months.push(k);
+  });
 
-  const rows = years.map(y=>{
-    const tot = byYear[y];
-    const mRows = byYear[y].months.map(k=>{
-      const e = hist[k];
-      const nc = e.net>=0 ? 'var(--green)' : 'var(--red)';
-      const tag = e.auto ? '' : `<span style="font-size:9px;background:var(--amber-pale);color:var(--amber-dark);border-radius:10px;padding:1px 5px;margin-left:4px">✏️ modifié</span>`;
-      return `<div style="display:flex;align-items:center;padding:7px 0;border-top:1px solid var(--border);gap:6px;flex-wrap:wrap">
-        <span style="flex:1;font-size:13px;font-weight:500;color:var(--text)">${fmtMonth(k)}${tag}</span>
-        <span style="font-size:12px;color:var(--text3)">CA ${e.ca.toFixed(2)} €</span>
-        <span style="font-size:12px;color:var(--red)">−${e.comm.toFixed(2)}</span>
-        <span style="font-size:12px;color:var(--red)">−${e.loyer.toFixed(2)}</span>
-        <span style="font-size:12px;color:var(--orange)">−${e.urssaf.toFixed(2)}</span>
-        <span style="font-size:14px;font-weight:600;color:${nc};min-width:64px;text-align:right">${e.net.toFixed(2)} €</span>
-        <button onclick="openEditGlobalHist('${k}')" style="background:none;border:none;cursor:pointer;font-size:15px;padding:0 2px" title="Corriger">✏️</button>
-        <button onclick="deleteGlobalHist('${k}')" style="background:none;border:none;cursor:pointer;font-size:15px;padding:0 2px" title="Supprimer">🗑️</button>
+  const rows=Object.keys(byYear).sort().reverse().map(y=>{
+    const tot=byYear[y];
+    const mRows=tot.months.map(k=>{
+      const e=entries[k],isClosed=!!closed[k];
+      const nc=e.net>=0?'var(--green)':'var(--red)';
+      const status=isClosed
+        ? `<span style="font-size:9px;background:var(--green-bg);color:var(--green);border-radius:10px;padding:2px 6px;margin-left:4px">🔒 clôturé</span>`
+        : `<span style="font-size:9px;background:var(--amber-pale);color:var(--amber-dark);border-radius:10px;padding:2px 6px;margin-left:4px">● en direct</span>`;
+      const coherence=(k===curKey || k===prevKey)?`<span style="font-size:9px;color:var(--green);margin-left:4px">✓ synchronisé avec le Global du haut</span>`:'';
+      const isSyncedRecent=(k===curKey || k===prevKey);
+      const action=isSyncedRecent
+        ? `<span style="font-size:13px;padding:0 3px" title="Mois synchronisé automatiquement">🔄</span>`
+        : (isClosed
+          ? `<button onclick="unlockGlobalMonth('${k}')" style="background:none;border:none;cursor:pointer;font-size:15px;padding:0 2px" title="Déverrouiller">🔓</button>`
+          : `<button onclick="closeGlobalMonth('${k}')" style="background:none;border:none;cursor:pointer;font-size:15px;padding:0 2px" title="Clôturer">🔒</button>`);
+      return `<div style="padding:8px 0;border-top:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+          <span style="flex:1;font-size:13px;font-weight:500;color:var(--text)">${fmtMonth(k)} ${status}${coherence}</span>
+          <button onclick="openEditGlobalHist('${k}')" style="background:none;border:none;cursor:pointer;font-size:15px;padding:0 2px" title="Corriger manuellement et clôturer">✏️</button>
+          ${action}
+          <button onclick="deleteGlobalHist('${k}')" style="background:none;border:none;cursor:pointer;font-size:15px;padding:0 2px" title="Supprimer la saisie figée">🗑️</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px;font-size:11px">
+          <span style="color:var(--text3)">CA <b style="color:var(--text)">${Number(e.ca).toFixed(2)} €</b></span>
+          <span style="color:var(--text3)">Commission <b style="color:var(--red)">−${Number(e.comm).toFixed(2)} €</b></span>
+          <span style="color:var(--text3)">Loyers <b style="color:var(--red)">−${Number(e.loyer).toFixed(2)} €</b></span>
+          <span style="color:var(--text3)">URSSAF <b style="color:var(--orange)">−${Number(e.urssaf).toFixed(2)} €</b></span>
+          <span style="grid-column:span 2;color:var(--text3);text-align:right">Net <b style="font-size:14px;color:${nc}">${Number(e.net).toFixed(2)} €</b></span>
+        </div>
       </div>`;
     }).join('');
-    const ync = tot.net>=0 ? 'var(--green)' : 'var(--red)';
+    const ync=tot.net>=0?'var(--green)':'var(--red)';
     return `<div style="margin-bottom:12px">
       <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0 4px;border-bottom:2px solid var(--amber)">
         <span style="font-family:'DM Serif Display',serif;font-size:15px;color:var(--text)">📅 ${y}</span>
         <span style="font-size:13px;color:var(--text3)">CA ${tot.ca.toFixed(2)} € → <span style="font-weight:700;color:${ync}">${tot.net.toFixed(2)} € net</span></span>
-      </div>
-      <div style="font-size:10px;color:var(--text3);padding:4px 0 2px;display:flex;gap:8px">
-        <span>Commission</span><span>Loyer</span><span>URSSAF</span><span style="margin-left:auto">Net</span>
-      </div>
-      ${mRows}
-    </div>`;
+      </div>${mRows}</div>`;
   }).join('');
 
-  return `
-    <div class="dash-card" style="margin-top:6px">
-      <div class="dash-title" style="margin-bottom:10px">📅 Historique mensuel global</div>
-      ${addBtn}
-      ${rows}
-    </div>`;
+  return `<div class="dash-card" style="margin-top:6px">
+    <div class="dash-title" style="margin-bottom:6px">📅 Historique mensuel global</div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:10px">Les mois non clôturés sont recalculés en temps réel. Ils suivent donc exactement les corrections de ventes et le Global affiché en haut.</div>
+    ${addBtn}${rows}
+  </div>`;
+}
+
+function getBoutiqueMonthlyTerms(b,mk){
+  normalizeBoutiqueSettings(b);
+  const conditions=(b&&b.monthlyConditions)||{};
+  const monthly=conditions[mk]||{};
+  const exists=boutiqueExistsInMonth(b,mk);
+  let loyer=exists?(Number(b&&b.loyer)||0):0;
+  let tauxCommission=exists?(Number(b&&b.commission)||0):0;
+  const moisOuverture=boutiqueOpeningMonth(b);
+  if(exists && moisOuverture===mk && b.loyerPremierMois!==null && b.loyerPremierMois!==undefined) loyer=Number(b.loyerPremierMois)||0;
+  if(exists){
+    if(Object.prototype.hasOwnProperty.call(monthly,'loyer')) loyer=Number(monthly.loyer)||0;
+    if(Object.prototype.hasOwnProperty.call(monthly,'commission')) tauxCommission=Number(monthly.commission)||0;
+  }
+  return {loyer,tauxCommission,isMonthlyOverride:exists&&!!conditions[mk],exists,avantOuverture:!!(moisOuverture&&mk<moisOuverture),apresFermeture:!!(boutiqueClosingMonth(b)&&mk>boutiqueClosingMonth(b)),moisOuverture};
 }
 
 function calcResultForBoutique(ca,mk,b){
-  let loyer = b.loyer;
-  if(b.ouverture && b.loyerPremierMois !== null && b.loyerPremierMois !== undefined){
-    const ouv = new Date(b.ouverture);
-    const ouvKey = ouv.getFullYear()+'-'+String(ouv.getMonth()+1).padStart(2,'0');
-    if(mk === ouvKey) loyer = b.loyerPremierMois;
-  }
-  const commission   = parseFloat((ca * b.commission).toFixed(2));
+  const terms = getBoutiqueMonthlyTerms(b,mk);
+  const loyer = terms.loyer;
+  const tauxCommission = terms.tauxCommission;
+  const commission   = parseFloat((ca * tauxCommission).toFixed(2));
   const virementLBDA = parseFloat((ca - commission).toFixed(2));
   const urssaf       = parseFloat((ca * URSSAF_RATE).toFixed(2));
   const caApres      = parseFloat((ca - commission - loyer).toFixed(2));
   const net          = parseFloat((caApres - urssaf).toFixed(2));
-  return {ca, commission, virementLBDA, loyer, urssaf, caApres, net};
+  return {
+    ca, commission, virementLBDA, loyer, urssaf, caApres, net,
+    tauxCommission,
+    conditionsMensuelles: terms.isMonthlyOverride,
+    avantOuverture: terms.avantOuverture,
+    apresFermeture: terms.apresFermeture,
+    exists: terms.exists,
+    moisOuverture: terms.moisOuverture
+  };
 }
 
 function calcResult(ca,mk){
@@ -1140,10 +1751,211 @@ function calcResult(ca,mk){
 }
 
 // ═══════════════════════════════════════════════════════════
+// PROJECTION DE FIN DE MOIS
+// ═══════════════════════════════════════════════════════════
+function projectionDateToLocal(value){
+  if(!value) return null;
+  const parts=value.split('-').map(Number);
+  if(parts.length!==3 || parts.some(isNaN)) return null;
+  return new Date(parts[0],parts[1]-1,parts[2]);
+}
+
+function countProjectionDays(start,end,excludeSundays){
+  let count=0;
+  const d=new Date(start.getFullYear(),start.getMonth(),start.getDate());
+  const last=new Date(end.getFullYear(),end.getMonth(),end.getDate());
+  while(d<=last){
+    if(!excludeSundays || d.getDay()!==0) count++;
+    d.setDate(d.getDate()+1);
+  }
+  return count;
+}
+
+function getBoutiqueMonthCA(idx,mk){
+  const b=BOUTIQUES[idx]; if(!b) return 0;
+  try{
+    const raw=localStorage.getItem(b.storageKey);
+    if(raw) return getRecordedMonthCA(JSON.parse(raw),mk).total;
+  }catch(e){}
+  return 0;
+}
+function isKerityBoutique(b){ return !!b && (b.type==='marche' || /kerity|kérity/i.test(b.nom||'')); }
+function isSiteBoutique(b){ return !!b && (b.type==='site' || /site|internet|web/i.test(b.nom||'')); }
+function countMarketDays(start,end,weekday){
+  let n=0,d=new Date(start.getFullYear(),start.getMonth(),start.getDate()),last=new Date(end.getFullYear(),end.getMonth(),end.getDate());
+  while(d<=last){ if(d.getDay()===weekday) n++; d.setDate(d.getDate()+1); } return n;
+}
+function projectionForBoutique(idx,date,caToDate,excludeSundays){
+  const b=BOUTIQUES[idx],mk=monthKey(date); normalizeBoutiqueSettings(b);
+  if(!boutiqueExistsInMonth(b,mk)){ const r=calcResultForBoutique(0,mk,b); return {mode:'inactive',elapsed:0,total:0,remaining:0,avg:0,projectedCA:0,r,note:'Boutique hors de sa période d’existence.',included:false}; }
+  if(!boutiqueIncludedInForecast(b,mk)){ const r=calcResultForBoutique(caToDate,mk,b); return {mode:'excluded',elapsed:0,total:0,remaining:0,avg:0,projectedCA:caToDate,r,note:'Boutique exclue de la projection globale.',included:false}; }
+  const first=new Date(date.getFullYear(),date.getMonth(),1),last=new Date(date.getFullYear(),date.getMonth()+1,0);
+  let projectedCA=caToDate,elapsed=0,total=0,remaining=0,avg=0,mode='standard',note='';
+  if(b.forecastMode==='actuel'||isSiteBoutique(b)){ mode='actuel'; note='Aucune extrapolation : CA déjà réalisé uniquement.'; }
+  else if(isKerityBoutique(b)){
+    mode='kerity'; const weekday=(b.jourMarche===0||b.jourMarche)?Number(b.jourMarche):3;
+    const end=b.dateFin?projectionDateToLocal(b.dateFin):last,open=b.ouverture?projectionDateToLocal(b.ouverture):first;
+    const ef=open>first?open:first,el=end<last?end:last,cap=date>el?el:date;
+    elapsed=cap<ef?0:countMarketDays(ef,cap,weekday); total=el<ef?0:countMarketDays(ef,el,weekday); remaining=Math.max(0,total-elapsed); avg=elapsed?caToDate/elapsed:0; projectedCA=avg*total; note='Projection calculée uniquement sur les jours de marché.';
+  } else {
+    const open=b.ouverture?projectionDateToLocal(b.ouverture):first,end=b.dateFin?projectionDateToLocal(b.dateFin):last;
+    const ef=open>first?open:first,el=end<last?end:last,cap=date>el?el:date;
+    elapsed=cap<ef?0:countProjectionDays(ef,cap,excludeSundays); total=el<ef?0:countProjectionDays(ef,el,excludeSundays); remaining=Math.max(0,total-elapsed); avg=elapsed?caToDate/elapsed:0; projectedCA=avg*total; note='Projection limitée à la période d’existence de la boutique.';
+  }
+  const factor=(b.forecastMode==='prudent'?Number(b.forecastFactor||50):100)/100; projectedCA*=factor; if(factor!==1) note+=` Coefficient appliqué : ${(factor*100).toFixed(0)} %.`;
+  return {mode,elapsed,total,remaining,avg,projectedCA,r:calcResultForBoutique(projectedCA,mk,b),note,included:true};
+}
+function openProjection(){
+  const select=document.getElementById('proj-boutique');
+  const visible=BOUTIQUES.map((b,i)=>({b,i})).filter(x=>boutiqueIsVisibleNow(x.b));
+  select.innerHTML=`<option value="global">🏢 Projection globale</option>`+visible.map(({b,i})=>`<option value="${i}">${b.emoji||'🏪'} ${b.nom}</option>`).join('');
+  select.value='global';
+  const today=new Date(),localDate=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  document.getElementById('proj-date').value=localDate;
+  refreshProjectionCA();
+  document.getElementById('projectionModal').classList.add('open'); calculateProjection();
+}
+function refreshProjectionCA(){
+  const value=document.getElementById('proj-boutique').value,date=projectionDateToLocal(document.getElementById('proj-date').value)||new Date(),mk=monthKey(date);
+  let ca=value==='global'?BOUTIQUES.reduce((s,b,i)=>s+getBoutiqueMonthCA(i,mk),0):getBoutiqueMonthCA(Number(value),mk);
+  document.getElementById('proj-ca').value=ca>0?ca.toFixed(2):'';
+}
+
+
+function globalCAForMonth(mk){
+  return BOUTIQUES.reduce((s,b,i)=>boutiqueExistsInMonth(b,mk)?s+getBoutiqueMonthCA(i,mk):s,0);
+}
+
+function globalCAUntilDate(targetDate){
+  const mk=monthKey(targetDate);
+  const cutoffDay=targetDate.getDate();
+  let total=0;
+
+  BOUTIQUES.forEach((b,i)=>{
+    if(!boutiqueExistsInMonth(b,mk)) return;
+    try{
+      const raw=localStorage.getItem(b.storageKey);
+      if(!raw) return;
+      const data=JSON.parse(raw);
+
+      (data.salesHistory||[]).forEach(v=>{
+        if(v.month!==mk) return;
+
+        // Si la vente possède une vraie date, on ne prend que les ventes
+        // jusqu'au jour équivalent.
+        if(v.date){
+          const d=new Date(v.date);
+          if(!isNaN(d) && d.getDate()<=cutoffDay){
+            total+=Number(v.amount)||0;
+          }
+        }else{
+          // Anciennes ventes sans date précise : elles restent comptées
+          // dans le mois afin de ne pas perdre l'historique existant.
+          total+=Number(v.amount)||0;
+        }
+      });
+
+      // Un CA forfaitaire n'a pas de date journalière précise :
+      // il est inclus dans le mois, mais signalé comme tel.
+      total+=Number((data.manualCA||{})[mk]||0);
+    }catch(e){}
+  });
+
+  return total;
+}
+
+function projectionShiftMonthDate(date,monthsDelta){
+  const targetYear=date.getFullYear();
+  const targetMonth=date.getMonth()+monthsDelta;
+  const base=new Date(targetYear,targetMonth,1);
+  const lastDay=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();
+  return new Date(base.getFullYear(),base.getMonth(),Math.min(date.getDate(),lastDay));
+}
+
+function projectionPreviousYearDate(date){
+  const y=date.getFullYear()-1,m=date.getMonth();
+  const lastDay=new Date(y,m+1,0).getDate();
+  return new Date(y,m,Math.min(date.getDate(),lastDay));
+}
+
+function projectionChartCard(title,sub,lab1,val1,lab2,val2){
+  val1=Number(val1)||0; val2=Number(val2)||0;
+  const max=Math.max(val1,val2,1),p1=val1/max*100,p2=val2/max*100;
+  const delta=val2===0?(val1===0?'—':'Nouveau'):(((val1-val2)/val2)*100).toFixed(1)+' %';
+  const ecart=val1-val2;
+  const ecartTexte=(ecart>0?'+ ':'')+ecart.toFixed(2)+' €';
+  return `<div class="proj-chart-card"><div class="proj-chart-title">${title}</div><div class="proj-chart-sub">${sub}</div>
+  <div class="proj-bar-row"><div class="proj-bar-label">${lab1}</div><div class="proj-bar-track"><div class="proj-bar-fill" style="width:${p1}%"></div></div><div class="proj-bar-value">${val1.toFixed(2)} €</div></div>
+  <div class="proj-bar-row"><div class="proj-bar-label">${lab2}</div><div class="proj-bar-track"><div class="proj-bar-fill old" style="width:${p2}%"></div></div><div class="proj-bar-value">${val2.toFixed(2)} €</div></div>
+  <div class="proj-delta">
+    Évolution à date : <strong>${delta}</strong>
+    <span style="display:inline-block;margin-left:10px">Écart : <strong>${ecartTexte}</strong></span>
+  </div></div>`;
+}
+
+function projectionGlobalCharts(date){
+  const currentDate=date;
+  const previousMonthDate=projectionShiftMonthDate(date,-1);
+  const previousYearDate=projectionPreviousYearDate(date);
+
+  const currentCA=globalCAUntilDate(currentDate);
+  const previousMonthCA=globalCAUntilDate(previousMonthDate);
+  const previousYearCA=globalCAUntilDate(previousYearDate);
+
+  const day=currentDate.getDate();
+
+  return `<div class="proj-charts">
+    ${projectionChartCard(
+      '📊 Évolution à date : mois précédent',
+      `Comparaison du CA global du 1er au ${day} du mois`,
+      `${fmtMonth(monthKey(currentDate))} au ${day}`,currentCA,
+      `${fmtMonth(monthKey(previousMonthDate))} au ${previousMonthDate.getDate()}`,previousMonthCA
+    )}
+    ${projectionChartCard(
+      '📅 Évolution à date : année précédente',
+      `Comparaison du même mois à la même date`,
+      `${fmtMonth(monthKey(currentDate))} au ${day}`,currentCA,
+      `${fmtMonth(monthKey(previousYearDate))} au ${previousYearDate.getDate()}`,previousYearCA
+    )}
+  </div>`;
+}
+
+function calculateProjection(){
+  const result=document.getElementById('projectionResult'),value=document.getElementById('proj-boutique').value,date=projectionDateToLocal(document.getElementById('proj-date').value),entered=Number(document.getElementById('proj-ca').value),exclude=document.getElementById('proj-exclude-sundays').checked;
+  if(!date||!Number.isFinite(entered)||entered<0){result.innerHTML='<div style="font-size:13px;color:var(--text3);text-align:center;padding:12px">Renseigne une date et un chiffre d’affaires.</div>';return;}
+  if(value==='global'){
+    const mk=monthKey(date),actuals=BOUTIQUES.map((b,i)=>getBoutiqueMonthCA(i,mk)),actualTotal=actuals.reduce((a,b)=>a+b,0),scale=actualTotal>0?entered/actualTotal:1;
+    const rows=BOUTIQUES.map((b,i)=>projectionForBoutique(i,date,actuals[i]*scale,exclude));
+    const projectedCA=rows.reduce((s,x)=>s+x.projectedCA,0),comm=rows.reduce((s,x)=>s+x.r.commission,0),loyer=rows.reduce((s,x)=>s+x.r.loyer,0),urssaf=rows.reduce((s,x)=>s+x.r.urssaf,0),net=rows.reduce((s,x)=>s+x.r.net,0);
+    result.innerHTML=projectionGlobalCharts(date)+`<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px"><div style="font-family:'DM Serif Display',serif;font-size:18px;margin-bottom:10px">🏢 Bougies Paula — Global</div><div class="result-row"><span class="result-row-lbl">CA atteint</span><span class="result-row-val">${entered.toFixed(2)} €</span></div><div class="result-row" style="background:rgba(194,24,91,.07)"><span class="result-row-lbl" style="font-weight:600">CA projeté fin de mois</span><span class="result-row-val" style="font-size:16px;color:var(--rose-framboise)">${projectedCA.toFixed(2)} €</span></div><div class="result-row"><span class="result-row-lbl">− Commissions</span><span class="result-row-val minus">− ${comm.toFixed(2)} €</span></div><div class="result-row"><span class="result-row-lbl">− Loyers</span><span class="result-row-val minus">− ${loyer.toFixed(2)} €</span></div><div class="result-row"><span class="result-row-lbl">− URSSAF</span><span class="result-row-val urssaf">− ${urssaf.toFixed(2)} €</span></div><div class="result-row" style="border-top:2px solid var(--amber);margin-top:5px;padding-top:10px"><span class="result-row-lbl" style="font-weight:700">💶 Reste net projeté</span><span style="font-size:19px;font-weight:700;color:${net>=0?'var(--rose-fuchsia)':'var(--red)'}">${net.toFixed(2)} €</span></div></div>`+rows.map((x,i)=>`<div class="dash-card" style="margin-top:8px"><div class="dash-title">${BOUTIQUES[i].emoji} ${BOUTIQUES[i].nom}</div><div class="dash-row"><span class="dash-lbl">CA projeté</span><span class="dash-val">${x.projectedCA.toFixed(2)} €</span></div><div class="dash-row"><span class="dash-lbl">Net projeté</span><span class="dash-val ${x.r.net>=0?'ok':''}">${x.r.net.toFixed(2)} €</span></div><div class="proj-note">${x.note}</div></div>`).join(''); return;
+  }
+  const idx=Number(value),b=BOUTIQUES[idx],x=projectionForBoutique(idx,date,entered,exclude),r=x.r,pct=(Number(b.commission)||0)*100;
+  result.innerHTML=projectionGlobalCharts(date)+`<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px"><div style="font-family:'DM Serif Display',serif;font-size:17px;margin-bottom:10px">${b.emoji||'🏪'} ${b.nom}</div>${x.mode!=='site'?`<div class="result-row"><span class="result-row-lbl">Jours / séances comptés</span><span class="result-row-val">${x.elapsed} / ${x.total}</span></div><div class="result-row"><span class="result-row-lbl">Moyenne</span><span class="result-row-val">${x.avg.toFixed(2)} €</span></div><div class="result-row"><span class="result-row-lbl">Restants</span><span class="result-row-val">${x.remaining}</span></div>`:''}<div class="result-row" style="background:rgba(194,24,91,.07)"><span class="result-row-lbl" style="font-weight:600">CA projeté</span><span class="result-row-val" style="font-size:16px;color:var(--rose-framboise)">${x.projectedCA.toFixed(2)} €</span></div><div class="result-row"><span class="result-row-lbl">− Commission ${pct.toFixed(pct%1?1:0)}%</span><span class="result-row-val minus">− ${r.commission.toFixed(2)} €</span></div><div class="result-row"><span class="result-row-lbl">− Loyer</span><span class="result-row-val minus">− ${r.loyer.toFixed(2)} €</span></div><div class="result-row"><span class="result-row-lbl">− URSSAF</span><span class="result-row-val urssaf">− ${r.urssaf.toFixed(2)} €</span></div><div class="result-row" style="border-top:2px solid var(--amber);margin-top:5px;padding-top:10px"><span class="result-row-lbl" style="font-weight:700">💶 Reste net projeté</span><span style="font-size:19px;font-weight:700;color:${r.net>=0?'var(--rose-fuchsia)':'var(--red)'}">${r.net.toFixed(2)} €</span></div></div><div class="proj-note">${x.note}</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
 // MODAL PRODUIT
 // ═══════════════════════════════════════════════════════════
-function openAdd(){ editIdx=null; document.getElementById('modalTitle').textContent='Ajouter un produit'; ['ref','nom','prix','qty'].forEach(f=>document.getElementById('f-'+f).value=''); document.getElementById('editModal').classList.add('open'); }
-function openEdit(i){ editIdx=i; const p=products[i]; document.getElementById('modalTitle').textContent='Modifier'; document.getElementById('f-ref').value=p.ref; document.getElementById('f-nom').value=p.nom; document.getElementById('f-prix').value=p.prix; document.getElementById('f-qty').value=p.qty; document.getElementById('editModal').classList.add('open'); }
+function openAdd(){
+  editIdx=null;
+  document.getElementById('modalTitle').textContent='Ajouter un produit';
+  ['ref','nom','prix','qty'].forEach(f=>document.getElementById('f-'+f).value='');
+  const delBtn=document.getElementById('btn-delete-product');
+  if(delBtn) delBtn.style.display='none';
+  document.getElementById('editModal').classList.add('open');
+}
+function openEdit(i){
+  editIdx=i;
+  const p=products[i];
+  document.getElementById('modalTitle').textContent='Modifier';
+  document.getElementById('f-ref').value=p.ref;
+  document.getElementById('f-nom').value=p.nom;
+  document.getElementById('f-prix').value=p.prix;
+  document.getElementById('f-qty').value=p.qty;
+  const delBtn=document.getElementById('btn-delete-product');
+  if(delBtn) delBtn.style.display='block';
+  document.getElementById('editModal').classList.add('open');
+}
 function closeModal(){ document.getElementById('editModal').classList.remove('open'); }
 function saveProduct(){
   const ref=document.getElementById('f-ref').value.trim();
@@ -1155,6 +1967,29 @@ function saveProduct(){
   else{ products.push({ref,nom,prix,qty,sold:0}); sortProds(products); }
   closeModal(); saveData(); renderList(); updateStats();
   showToast(editIdx!==null?'Produit modifié':'Produit ajouté');
+}
+
+
+function deleteProductByIndex(idx){
+  editIdx = idx;
+  deleteProduct();
+}
+
+function deleteProduct(){
+  if(editIdx===null || !products[editIdx]) return;
+  const p=products[editIdx];
+  const vendu=p.sold||0;
+  const msg = vendu>0
+    ? `Supprimer définitivement "${p.nom||p.ref}" ?\n\nAttention : ce produit indique ${vendu} article(s) vendu(s). La suppression retire le produit de la liste, mais ne modifie pas l'historique des ventes déjà enregistré.`
+    : `Supprimer définitivement "${p.nom||p.ref}" ?`;
+  if(!confirm(msg)) return;
+  products.splice(editIdx,1);
+  editIdx=null;
+  closeModal();
+  saveData();
+  renderList();
+  updateStats();
+  showToast('Produit supprimé');
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -1191,7 +2026,10 @@ function importExcel(event){
           prix=typeof pv==='number'?pv:parseFloat(String(pv).replace(/[€\s]/g,'').replace(',','.'))||0;
         }
         if(!ref&&!nom) continue;
-        const existing=products.find(p=>p.ref===ref);
+        const existing=products.find(p=>{
+          if(ref) return String(p.ref||'').trim()===ref;
+          return !String(p.ref||'').trim() && String(p.nom||'').trim().toLowerCase()===nom.toLowerCase() && Number(p.prix||0).toFixed(2)===Number(prix||0).toFixed(2);
+        });
         if(existing){ if(nom) existing.nom=nom; if(prix>0) existing.prix=prix; updated++; }
         else{ products.push({ref,nom,prix,qty:0,sold:0}); added++; }
       }
@@ -1215,7 +2053,7 @@ function exportXLSX(){
   ws1['!cols']=[{wch:16},{wch:28},{wch:8},{wch:8},{wch:13},{wch:12},{wch:12}];
   XLSX.utils.book_append_sheet(wb,ws1,'Stocks');
   const byMonth={};
-  salesHistory.forEach(s=>{ if(!byMonth[s.month]) byMonth[s.month]={produits:0,forfait:0,prods:{}}; byMonth[s.month].produits+=s.amount; if(!byMonth[s.month].prods[s.ref]) byMonth[s.month].prods[s.ref]={nom:s.nom,qty:0,amount:0}; byMonth[s.month].prods[s.ref].qty+=s.qty; byMonth[s.month].prods[s.ref].amount+=s.amount; });
+  salesHistory.forEach(s=>{ const pKey=saleIdentityKey(s.ref,s.nom); if(!byMonth[s.month]) byMonth[s.month]={produits:0,forfait:0,prods:{}}; byMonth[s.month].produits+=Number(s.amount)||0; if(!byMonth[s.month].prods[pKey]) byMonth[s.month].prods[pKey]={nom:s.nom||s.ref||'Article',qty:0,amount:0}; byMonth[s.month].prods[pKey].qty+=Number(s.qty)||0; byMonth[s.month].prods[pKey].amount+=Number(s.amount)||0; });
   Object.keys(manualCA).forEach(m=>{ if(!byMonth[m]) byMonth[m]={produits:0,forfait:0,prods:{}}; byMonth[m].forfait=manualCA[m]; });
   const ms=Object.keys(byMonth).sort();
   const dataCA=[['Mois','CA produits','CA forfaitaire','CA total','Produit star','Qté star'],
@@ -1223,7 +2061,7 @@ function exportXLSX(){
     ['TOTAL',parseFloat(ms.reduce((s,m)=>s+byMonth[m].produits,0).toFixed(2)),parseFloat(ms.reduce((s,m)=>s+(byMonth[m].forfait||0),0).toFixed(2)),parseFloat(ms.reduce((s,m)=>s+byMonth[m].produits+(byMonth[m].forfait||0),0).toFixed(2)),'','']];
   const ws2=XLSX.utils.aoa_to_sheet(dataCA); ws2['!cols']=[{wch:12},{wch:14},{wch:16},{wch:12},{wch:28},{wch:10}];
   XLSX.utils.book_append_sheet(wb,ws2,'CA par mois');
-  const dataResult=[['Mois','CA','Commission 20%','Loyer','Base avant URSSAF','URSSAF 12.3%','Reste net'],
+  const dataResult=[['Mois','CA','Commission','Loyer','Base avant URSSAF','URSSAF 12.3%','Reste net'],
     ...ms.map(m=>{ const ca=parseFloat(((byMonth[m].produits||0)+(byMonth[m].forfait||0)).toFixed(2)); const r=calcResult(ca,m); return [fmtMonth(m),r.ca,r.commission,r.loyer,r.caApres,r.urssaf,r.net]; })];
   const years=[...new Set(ms.map(m=>m.slice(0,4)))];
   years.forEach(y=>{ const mY=ms.filter(m=>m.startsWith(y)); let tCA=0,tC=0,tL=0,tB=0,tU=0,tN=0; mY.forEach(m=>{ const ca=parseFloat(((byMonth[m].produits||0)+(byMonth[m].forfait||0)).toFixed(2)); const r=calcResult(ca,m); tCA+=r.ca;tC+=r.commission;tL+=r.loyer;tB+=r.caApres;tU+=r.urssaf;tN+=r.net; }); dataResult.push(['TOTAL '+y,...[tCA,tC,tL,tB,tU,tN].map(v=>parseFloat(v.toFixed(2)))]); });
@@ -1239,7 +2077,7 @@ function exportXLSX(){
 function exportDonnees(){
   const isGlobal = currentBoutique >= BOUTIQUES.length;
   if(isGlobal){
-    const allData={'__config__': BOUTIQUES, '__global_history__': loadGlobalHistory()};
+    const allData={'__config__': BOUTIQUES, '__global_history__': loadGlobalHistory(), '__global_closed__': loadClosedGlobalMonths(), '__urssaf_tracking__': loadUrssafTracking()};
     BOUTIQUES.forEach(b=>{ try{ const r=localStorage.getItem(b.storageKey); allData[b.id]=r?JSON.parse(r):{}; }catch(e){allData[b.id]={};} });
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([JSON.stringify(allData,null,2)],{type:'application/json'}));
@@ -1264,7 +2102,8 @@ function importDonnees(event){
       if(data['__config__']){
         BOUTIQUES.length=0; data['__config__'].forEach(b=>BOUTIQUES.push(b)); saveBoutiquesConfig();
         BOUTIQUES.forEach(b=>{ if(data[b.id]) localStorage.setItem(b.storageKey,JSON.stringify(data[b.id])); });
-        if(data['__global_history__']) saveGlobalHistory(data['__global_history__']);
+        if(data['__global_history__']) saveGlobalHistory(data['__global_history__']); if(data['__global_closed__']) saveClosedGlobalMonths(data['__global_closed__']);
+        if(data['__urssaf_tracking__']) saveUrssafTracking(data['__urssaf_tracking__']);
         renderBoutiqueBar(); switchBoutique(0);
         event.target.value=''; showToast('✅ Toutes les boutiques restaurées !'); return;
       }
@@ -1281,12 +2120,141 @@ function importDonnees(event){
 }
 
 // ═══════════════════════════════════════════════════════════
+// SUIVI URSSAF
+// ═══════════════════════════════════════════════════════════
+const URSSAF_TRACKING_KEY='bougies_paula_urssaf_tracking_v1';
+function loadUrssafTracking(){
+  try{return JSON.parse(localStorage.getItem(URSSAF_TRACKING_KEY)||'{}');}catch(e){return {};}
+}
+function saveUrssafTracking(data){
+  try{localStorage.setItem(URSSAF_TRACKING_KEY,JSON.stringify(data));}catch(e){}
+}
+function getBoutiqueMonthlyCA(b){
+  const out={};
+  try{
+    const raw=localStorage.getItem(b.storageKey);
+    if(!raw) return out;
+    const data=JSON.parse(raw);
+    (data.salesHistory||[]).forEach(v=>{
+      const m=v.month||monthKey(v.date||new Date());
+      out[m]=(out[m]||0)+(Number(v.amount)||0);
+    });
+    Object.entries(data.manualCA||{}).forEach(([m,v])=>{out[m]=(out[m]||0)+(Number(v)||0);});
+  }catch(e){}
+  return out;
+}
+function setUrssafStatus(month,boutiqueId,field,checked){
+  const data=loadUrssafTracking();
+  if(!data[month]) data[month]={};
+  if(!data[month][boutiqueId]) data[month][boutiqueId]={};
+  data[month][boutiqueId][field]=!!checked;
+  saveUrssafTracking(data);
+  renderUrssafTracking();
+}
+function setUrssafGlobalStatus(month,field,checked){
+  const data=loadUrssafTracking();
+  if(!data[month]) data[month]={};
+  BOUTIQUES.forEach(b=>{
+    if(!data[month][b.id]) data[month][b.id]={};
+    data[month][b.id][field]=!!checked;
+  });
+  saveUrssafTracking(data);
+  renderUrssafTracking();
+}
+function openUrssafTracking(){
+  renderUrssafTracking();
+  document.getElementById('urssafModal').classList.add('open');
+}
+function setUrssafMonthMeta(month,field,value){
+  const data=loadUrssafTracking();
+  if(!data[month]) data[month]={};
+  if(!data[month].__meta__) data[month].__meta__={};
+  data[month].__meta__[field]=value||'';
+  saveUrssafTracking(data);
+}
+function renderUrssafTracking(){
+  const el=document.getElementById('urssafTrackingContent');
+  if(!el) return;
+  const byBoutique=BOUTIQUES.map(b=>({b,months:getBoutiqueMonthlyCA(b)}));
+  const monthSet=new Set([monthKey(new Date())]);
+  byBoutique.forEach(x=>Object.keys(x.months).forEach(m=>monthSet.add(m)));
+  const months=[...monthSet].sort().reverse();
+  const tracking=loadUrssafTracking();
+
+  const years=[...new Set(months.map(m=>m.slice(0,4)))].sort().reverse();
+  const annualHtml=years.map(year=>{
+    const yearMonths=months.filter(m=>m.startsWith(year));
+    let annualCA=0,annualUrssaf=0,paidUrssaf=0,declaredMonths=0;
+    yearMonths.forEach(m=>{
+      let monthAllDeclared=BOUTIQUES.length>0;
+      byBoutique.forEach(({b,months})=>{
+        const ca=Number(months[m]||0);
+        const amount=Number((ca*URSSAF_RATE).toFixed(2));
+        annualCA+=ca; annualUrssaf+=amount;
+        const st=(tracking[m]&&tracking[m][b.id])||{};
+        if(st.paid) paidUrssaf+=amount;
+        if(!st.declared) monthAllDeclared=false;
+      });
+      if(monthAllDeclared) declaredMonths++;
+    });
+    const remaining=Math.max(0,annualUrssaf-paidUrssaf);
+    return `<div class="urssaf-annual">
+      <div class="urssaf-annual-title">📊 Cumul ${year}</div>
+      <div class="urssaf-annual-row"><span>CA cumulé</span><strong>${annualCA.toFixed(2)} €</strong></div>
+      <div class="urssaf-annual-row"><span>URSSAF calculée</span><strong>${annualUrssaf.toFixed(2)} €</strong></div>
+      <div class="urssaf-annual-row"><span>URSSAF prélevée</span><strong>${paidUrssaf.toFixed(2)} €</strong></div>
+      <div class="urssaf-annual-row"><span>URSSAF restant à prélever</span><strong>${remaining.toFixed(2)} €</strong></div>
+      <div class="urssaf-annual-row"><span>Mois déclarés</span><strong>${declaredMonths} / ${yearMonths.length}</strong></div>
+    </div>`;
+  }).join('');
+
+  const monthsHtml=months.map(m=>{
+    let total=0,totalCA=0;
+    const rows=byBoutique.map(({b,months})=>{
+      const ca=Number(months[m]||0);
+      const amount=Number((ca*URSSAF_RATE).toFixed(2));
+      totalCA+=ca; total+=amount;
+      const st=(tracking[m]&&tracking[m][b.id])||{};
+      return `<div class="urssaf-row">
+        <div class="urssaf-name">${b.emoji||'🏪'} ${b.nom}<div style="font-size:10px;color:var(--text3);margin-top:2px">CA ${ca.toFixed(2)} €</div></div>
+        <div class="urssaf-amount">${amount.toFixed(2)} €</div>
+        <div class="urssaf-check"><input type="checkbox" ${st.declared?'checked':''} onchange="setUrssafStatus('${m}','${b.id}','declared',this.checked)" title="Déclaration faite"></div>
+        <div class="urssaf-check"><input type="checkbox" ${st.paid?'checked':''} onchange="setUrssafStatus('${m}','${b.id}','paid',this.checked)" title="Prélèvement effectué"></div>
+      </div>`;
+    }).join('');
+    const allDeclared=BOUTIQUES.length>0&&BOUTIQUES.every(b=>tracking[m]&&tracking[m][b.id]&&tracking[m][b.id].declared);
+    const allPaid=BOUTIQUES.length>0&&BOUTIQUES.every(b=>tracking[m]&&tracking[m][b.id]&&tracking[m][b.id].paid);
+    const meta=(tracking[m]&&tracking[m].__meta__)||{};
+    const status=allPaid?'<span class="urssaf-status paid">🟢 Prélevé</span>':allDeclared?'<span class="urssaf-status declared">🟠 Déclaré — prélèvement à suivre</span>':'<span class="urssaf-status todo">🔴 À déclarer</span>';
+    return `<div class="urssaf-month">
+      <div class="urssaf-month-title">${fmtMonth(m)}</div>
+      ${status}
+      <div class="urssaf-meta">
+        <label>Date limite / prévue de déclaration<input type="date" value="${meta.declarationDate||''}" onchange="setUrssafMonthMeta('${m}','declarationDate',this.value)"></label>
+        <label>Date prévue de prélèvement<input type="date" value="${meta.paymentDate||''}" onchange="setUrssafMonthMeta('${m}','paymentDate',this.value)"></label>
+      </div>
+      <div class="urssaf-head"><div>Boutique</div><div style="text-align:right">URSSAF</div><div style="text-align:center">Déclaré</div><div style="text-align:center">Prélevé</div></div>
+      ${rows}
+      <div class="urssaf-row global">
+        <div class="urssaf-name">🌸 Total global<div class="urssaf-global-ca">CA global : ${totalCA.toFixed(2)} €</div></div>
+        <div class="urssaf-amount">${total.toFixed(2)} €</div>
+        <div class="urssaf-check"><input type="checkbox" ${allDeclared?'checked':''} onchange="setUrssafGlobalStatus('${m}','declared',this.checked)" title="Tout marquer déclaré"></div>
+        <div class="urssaf-check"><input type="checkbox" ${allPaid?'checked':''} onchange="setUrssafGlobalStatus('${m}','paid',this.checked)" title="Tout marquer prélevé"></div>
+      </div>
+    </div>`;
+  }).join('');
+  el.innerHTML=annualHtml+monthsHtml;
+}
+
+// ═══════════════════════════════════════════════════════════
 // TOAST
 // ═══════════════════════════════════════════════════════════
 function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
 
 document.getElementById('editModal').addEventListener('click',e=>{ if(e.target===document.getElementById('editModal')) closeModal(); });
+document.getElementById('editStatSaleModal').addEventListener('click',e=>{ if(e.target===document.getElementById('editStatSaleModal')) document.getElementById('editStatSaleModal').classList.remove('open'); });
 document.getElementById('manualCAModal').addEventListener('click',e=>{ if(e.target===document.getElementById('manualCAModal')) document.getElementById('manualCAModal').classList.remove('open'); });
+document.getElementById('caAuditModal').addEventListener('click',e=>{ if(e.target===document.getElementById('caAuditModal')) document.getElementById('caAuditModal').classList.remove('open'); });
 
 // ═══════════════════════════════════════════════════════════
 // PARAMÈTRES BOUTIQUE
@@ -1299,9 +2267,97 @@ function openParamsBoutique(){
   document.getElementById('p-emoji').value          = b.emoji;
   document.getElementById('p-commission').value     = (b.commission * 100).toFixed(1);
   document.getElementById('p-loyer').value          = b.loyer;
+  document.getElementById('p-type').value           = b.type || (isSiteBoutique(b)?'site':isKerityBoutique(b)?'marche':'boutique');
   document.getElementById('p-ouverture').value      = b.ouverture || '';
+  document.getElementById('p-date-fin').value        = b.dateFin || '';
+  document.getElementById('p-jour-marche').value     = b.jourMarche === 0 || b.jourMarche ? String(b.jourMarche) : '';
+  toggleParamTypeFields();
   document.getElementById('p-loyer-premier').value  = b.loyerPremierMois !== null && b.loyerPremierMois !== undefined ? b.loyerPremierMois : '';
+  normalizeBoutiqueSettings(b);
+  document.getElementById('p-active').checked=b.active!==false;
+  document.getElementById('p-include-forecast').checked=b.includeForecast!==false;
+  document.getElementById('p-forecast-mode').value=b.forecastMode||'normal';
+  document.getElementById('p-forecast-factor').value=Number(b.forecastFactor??100);
+  const currentMonth = monthKey(new Date());
+  document.getElementById('p-cond-month').value = currentMonth;
+  loadMonthlyConditionFields();
+  renderMonthlyConditionsList();
   document.getElementById('paramsBoutiqueModal').classList.add('open');
+}
+
+function loadMonthlyConditionFields(){
+  const b = BOUTIQUES[currentBoutique];
+  const mk = document.getElementById('p-cond-month').value;
+  const c = b && b.monthlyConditions && mk ? b.monthlyConditions[mk] : null;
+  document.getElementById('p-cond-commission').value =
+    c && Object.prototype.hasOwnProperty.call(c,'commission') ? (Number(c.commission)*100).toFixed(1) : '';
+  document.getElementById('p-cond-loyer').value =
+    c && Object.prototype.hasOwnProperty.call(c,'loyer') ? Number(c.loyer) : '';
+}
+
+function renderMonthlyConditionsList(){
+  const b = BOUTIQUES[currentBoutique];
+  const el = document.getElementById('p-cond-list');
+  if(!el || !b) return;
+  const entries = Object.entries(b.monthlyConditions || {}).sort((a,b)=>b[0].localeCompare(a[0]));
+  if(!entries.length){
+    el.innerHTML = '<div style="font-size:11px;color:var(--text3)">Aucune condition mensuelle enregistrée.</div>';
+    return;
+  }
+  el.innerHTML = entries.map(([mk,c])=>{
+    const comm = Object.prototype.hasOwnProperty.call(c,'commission') ? (Number(c.commission)*100).toFixed(1)+' %' : 'standard';
+    const loyer = Object.prototype.hasOwnProperty.call(c,'loyer') ? Number(c.loyer).toFixed(2)+' €' : 'standard';
+    return `<div onclick="document.getElementById('p-cond-month').value='${mk}';loadMonthlyConditionFields()"
+      style="cursor:pointer;display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--border);font-size:12px">
+      <span style="font-weight:500">${fmtMonth(mk)}</span>
+      <span style="color:var(--text3)">Commission ${comm} · Loyer ${loyer}</span>
+    </div>`;
+  }).join('');
+}
+
+function saveMonthlyCondition(){
+  const b = BOUTIQUES[currentBoutique];
+  const mk = document.getElementById('p-cond-month').value;
+  const commRaw = document.getElementById('p-cond-commission').value;
+  const loyerRaw = document.getElementById('p-cond-loyer').value;
+  if(!b || !mk){ showToast('⚠️ Choisis un mois'); return; }
+  if(commRaw === '' && loyerRaw === ''){ showToast('⚠️ Saisis une commission ou un loyer'); return; }
+
+  const condition = {};
+  if(commRaw !== ''){
+    const comm = Number(commRaw);
+    if(!Number.isFinite(comm) || comm < 0 || comm > 100){ showToast('⚠️ Commission mensuelle invalide'); return; }
+    condition.commission = comm / 100;
+  }
+  if(loyerRaw !== ''){
+    const loyer = Number(loyerRaw);
+    if(!Number.isFinite(loyer) || loyer < 0){ showToast('⚠️ Loyer mensuel invalide'); return; }
+    condition.loyer = loyer;
+  }
+
+  if(!b.monthlyConditions) b.monthlyConditions = {};
+  b.monthlyConditions[mk] = condition;
+  saveBoutiquesConfig();
+  renderMonthlyConditionsList();
+  renderResult();
+  if(currentBoutique >= BOUTIQUES.length) renderDashboard();
+  showToast(`✓ Conditions de ${fmtMonth(mk)} enregistrées`);
+}
+
+function deleteMonthlyCondition(){
+  const b = BOUTIQUES[currentBoutique];
+  const mk = document.getElementById('p-cond-month').value;
+  if(!b || !mk || !b.monthlyConditions || !b.monthlyConditions[mk]){
+    showToast('Aucune condition mensuelle à supprimer');
+    return;
+  }
+  if(!confirm(`Supprimer les conditions spécifiques de ${fmtMonth(mk)} ?`)) return;
+  delete b.monthlyConditions[mk];
+  saveBoutiquesConfig();
+  loadMonthlyConditionFields();
+  renderMonthlyConditionsList();
+  renderResult();
+  showToast(`Conditions de ${fmtMonth(mk)} supprimées`);
 }
 
 function saveParamsBoutique(){
@@ -1309,18 +2365,35 @@ function saveParamsBoutique(){
   if(!b) return;
   const nom          = document.getElementById('p-nom').value.trim();
   const emoji        = document.getElementById('p-emoji').value.trim() || b.emoji;
-  const commission   = parseFloat(document.getElementById('p-commission').value) || b.commission*100;
-  const loyer        = parseFloat(document.getElementById('p-loyer').value) ?? b.loyer;
+  const commissionVal = document.getElementById('p-commission').value;
+  const commission   = commissionVal === '' ? b.commission*100 : parseFloat(commissionVal);
+  const loyerVal      = document.getElementById('p-loyer').value;
+  const loyer        = loyerVal === '' ? b.loyer : parseFloat(loyerVal);
+  const type          = document.getElementById('p-type').value || 'boutique';
   const ouverture    = document.getElementById('p-ouverture').value || null;
+  const dateFin       = document.getElementById('p-date-fin').value || null;
+  const jourVal       = document.getElementById('p-jour-marche').value;
+  const jourMarche    = jourVal === '' ? null : parseInt(jourVal,10);
   const lpVal        = document.getElementById('p-loyer-premier').value;
   const loyerPremierMois = lpVal !== '' ? parseFloat(lpVal) : null;
+  const active=document.getElementById('p-active').checked;
+  const includeForecast=document.getElementById('p-include-forecast').checked;
+  const forecastMode=document.getElementById('p-forecast-mode').value||'normal';
+  const forecastFactor=Number(document.getElementById('p-forecast-factor').value||100);
   if(!nom){ showToast('⚠️ Nom requis'); return; }
+  if(isNaN(commission) || commission < 0){ showToast('⚠️ Commission invalide'); return; }
+  if(isNaN(loyer) || loyer < 0){ showToast('⚠️ Loyer invalide'); return; }
+  if(!Number.isFinite(forecastFactor)||forecastFactor<0||forecastFactor>200){ showToast('⚠️ Coefficient prévisionnel invalide'); return; }
   b.nom              = nom;
   b.emoji            = emoji;
   b.commission       = commission / 100;
   b.loyer            = loyer;
+  b.type             = type;
   b.ouverture        = ouverture;
+  b.dateFin          = dateFin;
+  b.jourMarche       = jourMarche;
   b.loyerPremierMois = loyerPremierMois;
+  b.active=active; b.includeForecast=includeForecast; b.forecastMode=forecastMode; b.forecastFactor=forecastFactor;
   saveBoutiquesConfig();
   renderBoutiqueBar();
   document.getElementById('paramsBoutiqueModal').classList.remove('open');
@@ -1328,59 +2401,112 @@ function saveParamsBoutique(){
   showToast('✓ Paramètres enregistrés');
 }
 
-
-function deleteCurrentBoutique(){
-  const idx = currentBoutique;
-  const b = BOUTIQUES[idx];
-  if(!b) return;
-
-  if(BOUTIQUES.length <= 1){
-    showToast('⚠️ Il faut garder au moins une boutique');
-    return;
-  }
-
-  const ok = confirm(`Supprimer définitivement la boutique "${b.nom}" ?\n\nCette action supprimera aussi son stock, ses ventes, son historique et ses CA forfaitaires.`);
-  if(!ok) return;
-
-  try { localStorage.removeItem(b.storageKey); } catch(e){}
-
-  BOUTIQUES.splice(idx, 1);
-  saveBoutiquesConfig();
-
-  document.getElementById('paramsBoutiqueModal').classList.remove('open');
-
-  const nextIdx = Math.min(idx, BOUTIQUES.length - 1);
-  renderBoutiqueBar();
-  switchBoutique(nextIdx);
-
-  showToast(`Boutique supprimée — ${b.nom}`);
-}
-
 document.getElementById('paramsBoutiqueModal').addEventListener('click',e=>{ if(e.target===document.getElementById('paramsBoutiqueModal')) document.getElementById('paramsBoutiqueModal').classList.remove('open'); });
-function openNewBoutique(){
-  ['nb-nom','nb-emoji','nb-commission','nb-loyer'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('nb-emoji').value='🏪';
+function boutiqueTypeLabel(type){
+  return ({boutique:'🏪 Boutique',fleuriste:'🌸 Fleuriste',marche:'🛍️ Marché',site:'🌐 Site Internet',evenement:'🎪 Événement / Salon'})[type] || '🏪 Boutique';
+}
+function applyBoutiqueTypeDefaults(){
+  const type=document.getElementById('nb-type').value;
+  const icons={boutique:'🏪',fleuriste:'🌸',marche:'🛍️',site:'🌐',evenement:'🎪'};
+  const emoji=document.getElementById('nb-emoji');
+  if(!emoji.value || ['🏪','🌸','🛍️','🌐','🎪'].includes(emoji.value)) emoji.value=icons[type]||'🏪';
+  if(type==='site'){ document.getElementById('nb-commission').value='0'; document.getElementById('nb-loyer').value='0'; }
+}
+function toggleNewTypeFields(){
+  const type=document.getElementById('nb-type').value;
+  document.getElementById('nb-temporary-fields').style.display=(type==='marche'||type==='evenement')?'':'none';
+}
+function toggleParamTypeFields(){
+  const type=document.getElementById('p-type').value;
+  document.getElementById('p-temporary-fields').style.display=(type==='marche'||type==='evenement')?'':'none';
+}
+function openNewBoutique(sourceIdx=null){
+  document.getElementById('new-boutique-title').textContent=sourceIdx===null?'Nouvelle boutique':'Dupliquer une boutique';
+  document.getElementById('nb-duplicate-source').value=sourceIdx===null?'':String(sourceIdx);
+  ['nb-nom','nb-emoji','nb-commission','nb-loyer','nb-ouverture','nb-date-fin','nb-jour-marche','nb-loyer-premier'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('nb-type').value='boutique';
+  if(sourceIdx!==null && BOUTIQUES[sourceIdx]){
+    const b=BOUTIQUES[sourceIdx];
+    document.getElementById('nb-nom').value=b.nom+' - copie';
+    document.getElementById('nb-type').value=b.type||'boutique';
+    document.getElementById('nb-emoji').value=b.emoji||'🏪';
+    document.getElementById('nb-commission').value=((Number(b.commission)||0)*100).toFixed(1);
+    document.getElementById('nb-loyer').value=Number(b.loyer)||0;
+    document.getElementById('nb-ouverture').value=b.ouverture||'';
+    document.getElementById('nb-date-fin').value=b.dateFin||'';
+    document.getElementById('nb-jour-marche').value=b.jourMarche===0||b.jourMarche?String(b.jourMarche):'';
+    document.getElementById('nb-loyer-premier').value=b.loyerPremierMois??'';
+  } else applyBoutiqueTypeDefaults();
+  toggleNewTypeFields();
+  document.getElementById('boutiqueManagerModal').classList.remove('open');
   document.getElementById('newBoutiqueModal').classList.add('open');
 }
-
 function saveNewBoutique(){
-  const nom       = document.getElementById('nb-nom').value.trim();
-  const emoji     = document.getElementById('nb-emoji').value.trim() || '🏪';
-  const commission= parseFloat(document.getElementById('nb-commission').value) || 20;
-  const loyer     = parseFloat(document.getElementById('nb-loyer').value) || 0;
+  const nom=document.getElementById('nb-nom').value.trim();
+  const type=document.getElementById('nb-type').value||'boutique';
+  const emoji=document.getElementById('nb-emoji').value.trim()||'🏪';
+  const commissionVal=document.getElementById('nb-commission').value;
+  const commission=commissionVal===''?0:parseFloat(commissionVal);
+  const loyerVal=document.getElementById('nb-loyer').value;
+  const loyer=loyerVal===''?0:parseFloat(loyerVal);
+  const ouverture=document.getElementById('nb-ouverture').value||null;
+  const dateFin=document.getElementById('nb-date-fin').value||null;
+  const jourVal=document.getElementById('nb-jour-marche').value;
+  const jourMarche=jourVal===''?null:parseInt(jourVal,10);
+  const lpVal=document.getElementById('nb-loyer-premier').value;
+  const loyerPremierMois=lpVal===''?null:parseFloat(lpVal);
   if(!nom){ showToast('⚠️ Donne un nom à la boutique'); return; }
-  const id        = 'boutique_' + Date.now();
-  const storageKey= 'recreaju_data_' + id;
-  BOUTIQUES.push({ id, nom, emoji, storageKey, loyer, loyerAvril: loyer, commission: commission/100 });
+  if(isNaN(commission)||commission<0||commission>100){ showToast('⚠️ Commission invalide'); return; }
+  if(isNaN(loyer)||loyer<0){ showToast('⚠️ Loyer invalide'); return; }
+  const sourceVal=document.getElementById('nb-duplicate-source').value;
+  const sourceIdx=sourceVal===''?null:parseInt(sourceVal,10);
+  const id='boutique_'+Date.now();
+  const storageKey='boutique_data_'+id;
+  BOUTIQUES.push({id,nom,emoji,type,storageKey,loyer,loyerPremierMois,ouverture,dateFin,jourMarche,commission:commission/100,active:true,includeForecast:true,forecastMode:type==='site'?'actuel':'normal',forecastFactor:100});
+  if(sourceIdx!==null && BOUTIQUES[sourceIdx]){
+    try{
+      const sourceRaw=localStorage.getItem(BOUTIQUES[sourceIdx].storageKey);
+      if(sourceRaw) localStorage.setItem(storageKey,sourceRaw);
+    }catch(e){}
+  }
   saveBoutiquesConfig();
   document.getElementById('newBoutiqueModal').classList.remove('open');
   renderBoutiqueBar();
-  switchBoutique(BOUTIQUES.length - 1);
+  switchBoutique(BOUTIQUES.length-1);
   showToast(`✓ Boutique "${nom}" créée !`);
+}
+function openBoutiqueManager(){
+  renderBoutiqueManager();
+  document.getElementById('boutiqueManagerModal').classList.add('open');
+}
+function renderBoutiqueManager(){
+  const el=document.getElementById('boutiqueManagerList');
+  el.innerHTML=BOUTIQUES.map((b,i)=>{ normalizeBoutiqueSettings(b); const status=b.active===false?'Archivée':boutiqueIsVisibleNow(b)?'Active':'Hors période'; const forecast=b.includeForecast!==false&&b.forecastMode!=='exclude'?(b.forecastMode==='actuel'?'CA réalisé seulement':b.forecastMode==='prudent'?`Prudente ${Number(b.forecastFactor||50)} %`:'Normale'):'Exclue'; return `<div class="manager-card"><div class="manager-head"><div><div class="manager-name">${b.emoji||'🏪'} ${b.nom} ${b.active===false?'🙈':''}</div><div class="manager-meta">${boutiqueTypeLabel(b.type||'boutique')} · ${status} · Commission ${((Number(b.commission)||0)*100).toFixed(1).replace('.0','')} % · Loyer ${(Number(b.loyer)||0).toFixed(2)} €${b.ouverture?' · depuis '+new Date(b.ouverture+'T12:00:00').toLocaleDateString('fr-FR'):''}${b.dateFin?' · jusqu’au '+new Date(b.dateFin+'T12:00:00').toLocaleDateString('fr-FR'):''}</div><div class="manager-meta">Prévision : ${forecast}</div></div></div><div class="manager-actions"><button class="manager-btn" onclick="manageEditBoutique(${i})">Modifier</button><button class="manager-btn" onclick="toggleBoutiqueActive(${i})">${b.active===false?'Réactiver':'Masquer'}</button><button class="manager-btn" onclick="openNewBoutique(${i})">Dupliquer</button><button class="manager-btn danger" onclick="deleteBoutiqueManaged(${i})">Supprimer</button></div></div>`; }).join('');
+}
+function toggleBoutiqueActive(idx){ const b=BOUTIQUES[idx]; if(!b)return; normalizeBoutiqueSettings(b); b.active=b.active===false; saveBoutiquesConfig(); renderBoutiqueBar(); renderBoutiqueManager(); if(currentBoutique===idx&&b.active===false) switchBoutique(BOUTIQUES.length); showToast(b.active?'Boutique réactivée':'Boutique masquée — historique conservé'); }
+function manageEditBoutique(idx){
+  document.getElementById('boutiqueManagerModal').classList.remove('open');
+  switchBoutique(idx);
+  openParamsBoutique();
+}
+function deleteBoutiqueManaged(idx){
+  const b=BOUTIQUES[idx]; if(!b) return;
+  if(!confirm(`Supprimer la boutique « ${b.nom} » et toutes ses données ?\n\nCette action est définitive.`)) return;
+  try{ localStorage.removeItem(b.storageKey); }catch(e){}
+  BOUTIQUES.splice(idx,1); saveBoutiquesConfig();
+  if(currentBoutique>=BOUTIQUES.length) currentBoutique=Math.max(0,BOUTIQUES.length-1);
+  renderBoutiqueBar(); renderBoutiqueManager();
+  if(BOUTIQUES.length) switchBoutique(currentBoutique); else { products=[]; history=[]; salesHistory=[]; manualCA={}; renderList(); updateStats(); }
+  showToast('Boutique supprimée');
 }
 
 document.getElementById('newBoutiqueModal').addEventListener('click',e=>{ if(e.target===document.getElementById('newBoutiqueModal')) document.getElementById('newBoutiqueModal').classList.remove('open'); });
+document.getElementById('boutiqueManagerModal').addEventListener('click',e=>{ if(e.target===document.getElementById('boutiqueManagerModal')) document.getElementById('boutiqueManagerModal').classList.remove('open'); });
 document.getElementById('ghistModal').addEventListener('click',e=>{ if(e.target===document.getElementById('ghistModal')) document.getElementById('ghistModal').classList.remove('open'); });
+document.getElementById('objectiveModal').addEventListener('click',e=>{ if(e.target===document.getElementById('objectiveModal')) document.getElementById('objectiveModal').classList.remove('open'); });
+document.getElementById('projectionModal').addEventListener('click',e=>{ if(e.target===document.getElementById('projectionModal')) document.getElementById('projectionModal').classList.remove('open'); });
+document.getElementById('urssafModal').addEventListener('click',e=>{ if(e.target===document.getElementById('urssafModal')) document.getElementById('urssafModal').classList.remove('open'); });
+
 
 // ── DÉMARRAGE ─────────────────────────────────────────────
 loadBoutiquesConfig();
